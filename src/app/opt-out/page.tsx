@@ -1,5 +1,4 @@
 'use client';
-import PageStudioBanner from "@/components/PageStudioBanner";
 import React, { useState } from 'react';
 import { ShieldCheck, CheckCircle2, AlertTriangle } from "@/components/NumoraIcons";
 import { SiteHeader, SiteFooter } from '../../components/SiteChrome';
@@ -43,13 +42,6 @@ export default function OptOutPage() {
       <SiteHeader />
 
       <main className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10 animate-fade-up">
-      <PageStudioBanner
-        image="/images/optout-vault.jpg"
-        alt="Titanium and frosted glass privacy vault dial"
-        eyebrow="Self-Serve Suppression Vault"
-        title="Control how your number appears in lookups."
-        subtitle="Submit your phone number to immediately suppress it from NumoraLookup results with zero account required."
-      />
       <div className="max-w-2xl mx-auto space-y-8">
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4d6fa9]/10 border border-[#8aa5d6]/20 text-blue-300 text-xs font-semibold">

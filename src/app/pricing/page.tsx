@@ -1,5 +1,4 @@
 'use client';
-import PageStudioBanner from "@/components/PageStudioBanner";
 import { SiteHeader, SiteFooter } from "../../components/SiteChrome";
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -163,13 +162,6 @@ export default function PricingPage() {
       <SiteHeader />
 
       <main className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10 sm:space-y-14 animate-fade-up">
-      <PageStudioBanner
-        image="/images/access-token.jpg"
-        alt="Anodized titanium and frosted glass one-time access pass"
-        eyebrow="Transparent One-Time Passes"
-        title="Pay once for deep dossiers. Never a subscription."
-        subtitle="Free upfront carrier and VoIP line-type telemetry on every lookup, with optional credit passes billed once through Paddle."
-      />
         <div className="text-center max-w-2xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#4d6fa9]/10 border border-[#8aa5d6]/25 text-[#8aa5d6] text-xs font-semibold">
             <CreditCard className="w-3.5 h-3.5" />

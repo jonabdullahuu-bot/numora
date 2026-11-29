@@ -1,5 +1,4 @@
 'use client';
-import PageStudioBanner from "@/components/PageStudioBanner";
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { SiteHeader, SiteFooter } from '@/components/SiteChrome';
@@ -154,13 +153,6 @@ export default function DashboardPage() {
       <SiteHeader />
 
       <main className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8 sm:space-y-10 animate-fade-up">
-      <PageStudioBanner
-        image="/images/carrier-chip.jpg"
-        alt="Titanium telecom microchip on matte obsidian"
-        eyebrow="Access Token Wallet"
-        title="Your credits and unlocked dossiers in one place."
-        subtitle="Restore your NMR access token across browsers, track remaining lookup credits, and revisit unlocked reports without re-spending."
-      />
         {/* Top Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2">

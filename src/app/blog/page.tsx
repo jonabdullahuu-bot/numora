@@ -1,4 +1,3 @@
-import PageStudioBanner from "@/components/PageStudioBanner";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BLOG_POSTS } from "../../data/blogPosts";
@@ -19,13 +18,6 @@ export default function BlogIndexPage() {
       <SiteHeader />
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 animate-fade-up">
-      <PageStudioBanner
-        image="/images/glass-editorial.jpg"
-        alt="Frosted smoked-glass editorial panels with cobalt light beams"
-        eyebrow="NumoraLookup Research & Guides"
-        title="Carrier telemetry, VoIP scams, and phone privacy explained."
-        subtitle="Practical breakdowns on spotting TextNow and Google Voice burners, understanding number porting, and protecting your line."
-      />
         <header className="text-center max-w-2xl mx-auto mb-14 animate-fade-up">
           <span className="inline-block rounded-full bg-[#4d6fa9]/10 border border-[#8aa5d6]/30 px-3 py-1 text-xs font-medium text-[#8aa5d6] mb-4">
             Phone Intelligence & Scam Prevention
