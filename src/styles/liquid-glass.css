@@ -220,3 +220,22 @@ h1, h2, h3, h4 {
   transform-origin: bottom;
   animation: barBreath 2.2s ease-in-out infinite;
 }
+
+@keyframes numora-scan-sheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.numora-scan-sheen {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(216, 232, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: numora-scan-sheen 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
