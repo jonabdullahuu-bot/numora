@@ -6,20 +6,24 @@ import { BLOG_POSTS } from "../data/blogPosts";
 
 const HOME_FAQS = [
   {
+    q: "Can NumoraLookup find social media profiles linked to a phone number?",
+    a: "Yes. When you unlock a full dossier, NumoraLookup queries global public identity records to surface publicly indexed social media profiles (including LinkedIn, Facebook, X/Twitter, and GitHub), associated names, job roles, and linked email addresses when available.",
+  },
+  {
     q: "How does NumoraLookup check an unknown phone number?",
-    a: "NumoraLookup queries international telecommunications routing and carrier intelligence to identify the country prefix, network operator, and line type (mobile, landline, or virtual VoIP).",
+    a: "Every lookup starts with free live telecom routing and carrier intelligence to identify the country prefix, network operator, and line type (mobile, landline, or virtual VoIP). Unlocking the full dossier adds social media profile discovery, identity clues, prepaid status, and a 0-100 live activity score.",
   },
   {
     q: "Is my reverse phone lookup 100% anonymous?",
-    a: "Yes. Searches are completely confidential, so the phone owner never receives a text, missed call, or alert.",
+    a: "Yes. Searches are completely passive and confidential, so the phone owner never receives a text, missed call, or notification.",
   },
   {
     q: "Can NumoraLookup detect VoIP burner numbers like Google Voice or TextNow?",
-    a: "Yes. Line-type classification helps distinguish between standard wireless carrier lines and non-fixed VoIP numbers commonly used for disposable burner accounts.",
+    a: "Yes. Line-type classification separates physical hardware SIM carriers from non-fixed VoIP numbers commonly used for disposable burner accounts and wrong-number scams.",
   },
   {
     q: "Which countries are supported?",
-    a: "NumoraLookup supports E.164 international phone number lookups across 200+ countries and regions including the US, UK, Canada, Australia, and Europe.",
+    a: "NumoraLookup supports E.164 international phone number lookups across 190+ countries and regions including the US, UK, Canada, Australia, and Europe.",
   },
 ];
 

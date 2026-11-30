@@ -134,14 +134,14 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="my-8 rounded-2xl border border-[#8aa5d6]/30 bg-[#1b1d23]/90 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 numora-card">
             <div>
               <p className="text-sm font-bold text-white">
-                Want to check a suspicious phone number right now?
+                Want to find social media profiles or check a phone number right now?
               </p>
               <p className="text-xs sm:text-sm text-zinc-400">
-                100% private carrier, country, and VoIP line check.
+                100% private social profile, carrier, and VoIP check — owner never notified.
               </p>
             </div>
             <Link
-              href="/"
+              href="/social-media-lookup"
               className="w-full sm:w-auto text-center rounded-xl bg-[#4d6fa9] px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-blue-400 transition-all shrink-0 numora-btn"
             >
               Run Lookup →

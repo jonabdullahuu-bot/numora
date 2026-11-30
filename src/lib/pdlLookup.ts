@@ -67,6 +67,21 @@ function formatNetworkLabel(network: string): string {
     quora: 'Quora',
     medium: 'Medium',
     gravatar: 'Gravatar',
+    stackoverflow: 'Stack Overflow',
+    stack_overflow: 'Stack Overflow',
+    behance: 'Behance',
+    dribbble: 'Dribbble',
+    vimeo: 'Vimeo',
+    soundcloud: 'SoundCloud',
+    tumblr: 'Tumblr',
+    aboutme: 'About.me',
+    angellist: 'AngelList',
+    crunchbase: 'Crunchbase',
+    flickr: 'Flickr',
+    foursquare: 'Foursquare',
+    gitlab: 'GitLab',
+    kaggle: 'Kaggle',
+    ello: 'Ello',
   };
   const key = network.trim().toLowerCase();
   return map[key] || toTitleCase(key) || 'Social Profile';

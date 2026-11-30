@@ -314,7 +314,8 @@ const SAMPLE_NUMBERS = [
 const SCAN_STAGES = [
   'Validating international numbering plan...',
   'Querying carrier registry & line routing...',
-  'Evaluating fraud & VoIP risk signals...',
+  'Checking public social media & identity graphs...',
+  'Evaluating fraud & VoIP burner risk signals...',
 ];
 
 const WORKFLOW_STEPS = [
@@ -323,7 +324,7 @@ const WORKFLOW_STEPS = [
     badge: 'E.164 Global Input',
     title: 'Enter the Number You Want to Check',
     description:
-      'Select a country flag or paste any international number from an unknown text, missed call, or profile.',
+      'Select a country flag or paste any international number from an unknown text, missed call, or dating profile.',
     bullets: [
       { label: 'Query Sources', value: 'SMS, Missed Calls, Profiles' },
       { label: 'Coverage', value: '190+ Countries' },
@@ -333,13 +334,13 @@ const WORKFLOW_STEPS = [
   },
   {
     step: 'Step 02',
-    badge: 'Carrier & Line Audit',
-    title: 'NumoraLookup Inspects Line & Risk Signals',
+    badge: 'Social & Carrier Audit',
+    title: 'NumoraLookup Scans Social & Telecom Signals',
     description:
-      'Evaluates carrier routing, mobile vs. VoIP line type, geographic origin, and spam/fraud indicators.',
+      'Checks carrier routing, mobile vs. VoIP burner status, fraud indicators, and publicly indexed social media and identity records.',
     bullets: [
+      { label: 'Social Footprint', value: 'LinkedIn, Facebook, X, GitHub' },
       { label: 'Line Classification', value: 'Mobile, Landline & VoIP' },
-      { label: 'Network Lookup', value: 'Carrier & Regional Routing' },
       { label: 'Risk Scoring', value: 'Low, Medium & High Signals' },
     ],
     icon: Radar,
@@ -347,12 +348,12 @@ const WORKFLOW_STEPS = [
   {
     step: 'Step 03',
     badge: 'Structured Dossier',
-    title: 'Review the Number Risk Report',
+    title: 'Review the Identity & Risk Dossier',
     description:
-      'See free line telemetry upfront and unlock full subscriber details when available so you can decide safely.',
+      'See free carrier telemetry upfront and unlock matched social media profiles, associated names, linked emails, and deep forensics on demand.',
     bullets: [
       { label: 'Core Telemetry', value: 'Carrier, Origin & Risk Level' },
-      { label: 'Full Dossier', value: 'Name, Email & Address' },
+      { label: 'Full Dossier', value: 'Social Profiles, Name & Emails' },
       { label: 'Decision Support', value: 'Verify, Ignore, or Block' },
     ],
     icon: ShieldCheck,
@@ -360,6 +361,22 @@ const WORKFLOW_STEPS = [
 ];
 
 const FORENSICS_MODULES = [
+  {
+    id: 'identity',
+    category: 'identity',
+    tag: 'SOCIAL & IDENTITY GRAPH',
+    title: 'Social Media Profiles & Identity Clues',
+    subtitle: 'Discover publicly indexed LinkedIn, Facebook, X/Twitter, GitHub, and linked emails',
+    description:
+      'Cross-references the phone number against global public identity and workforce records to surface matched social media profiles, associated names, job roles, and linked emails on unlock.',
+    pills: ['LinkedIn', 'Facebook', 'X / Twitter', 'GitHub', 'Linked Emails'],
+    specs: [
+      ['Social Discovery', 'Public Profile URLs & Handles'],
+      ['Identity Fields', 'Name, Role, Company & Emails'],
+      ['Privacy Controls', 'Self-Serve Opt-Out Registry'],
+    ],
+    icon: UserSearch,
+  },
   {
     id: 'carrier',
     category: 'carrier',
@@ -394,29 +411,15 @@ const FORENSICS_MODULES = [
     id: 'voip',
     category: 'risk',
     tag: 'LINE FINGERPRINT',
-    title: 'VoIP & Virtual Line Detection',
+    title: 'VoIP & Virtual Burner Detection',
     subtitle: 'Distinguish app-based or virtual lines from standard carrier lines',
     description:
-      'Helps identify when a number is flagged as VoIP or non-standard rather than a direct physical carrier line.',
+      'Helps identify when a number is flagged as Non-Fixed VoIP (such as TextNow or Google Voice) rather than a direct physical carrier SIM.',
     specs: [
       ['Detection Focus', 'VoIP & Virtual Gateways'],
       ['Verification', 'E.164 Numbering Validation'],
     ],
     icon: Cpu,
-  },
-  {
-    id: 'identity',
-    category: 'identity',
-    tag: 'SUBSCRIBER PROFILE',
-    title: 'Subscriber & Contact Clues',
-    subtitle: 'Corroborate name, email, and address records when available',
-    description:
-      'Surfaces available subscriber attributes (registered name, linked email, and location) behind a single unlock flow.',
-    specs: [
-      ['Report Fields', 'Name, Email & Address'],
-      ['Privacy Controls', 'Self-Serve Opt-Out Registry'],
-    ],
-    icon: UserSearch,
   },
   {
     id: 'spoof',
@@ -436,10 +439,10 @@ const FORENSICS_MODULES = [
     id: 'context',
     category: 'identity',
     tag: 'INVESTIGATION CONTEXT',
-    title: 'Faster Triage Before Replying',
-    subtitle: 'Turn raw phone digits into structured context in one place',
+    title: 'All-in-One Social & Telecom Dossier',
+    subtitle: 'Combine public social profiles with carrier telemetry in one view',
     description:
-      'Brings carrier, line type, risk level, and subscriber fields into one clean dossier view instead of guessing.',
+      'Brings matched social media links, identity metadata, carrier routing, VoIP burner detection, and risk scores into one clean dossier view.',
     specs: [
       ['Access Mode', 'Browser-Based · No App'],
       ['Compliance', 'Non-FCRA Informational Use'],
@@ -452,13 +455,13 @@ const USE_CASES = [
   {
     id: 'dating',
     label: 'Online Dating',
-    badge: 'Safety Check',
-    title: 'Checking Numbers Before Moving Off-App',
+    badge: 'Catfish & Safety Check',
+    title: 'Verify Social Profiles & Burners Before Moving Off-App',
     description:
-      'Verify an unfamiliar number before taking a conversation from a dating app to SMS or messaging apps.',
+      'Check whether an unfamiliar number connects to real public social media profiles and a physical mobile SIM—or an anonymous VoIP burner app.',
     points: [
-      ['Primary Focus', 'Catfish & Scam Awareness'],
-      ['Line Signal', 'Carrier vs. VoIP Check'],
+      ['Primary Focus', 'Social Profiles & Catfish Vetting'],
+      ['Line Signal', 'Carrier SIM vs. VoIP Burner'],
       ['Target Alert', 'Never Notifies Number'],
     ],
     icon: HeartHandshake,
@@ -467,13 +470,13 @@ const USE_CASES = [
     id: 'calls',
     label: 'Unknown Calls & Texts',
     badge: 'Spam Triage',
-    title: 'Screening Unexpected Calls & Texts',
+    title: 'Screening Unexpected Calls & Wrong-Number Texts',
     description:
-      'Check unfamiliar numbers claiming to be deliveries, support desks, or urgent alerts before calling back or clicking links.',
+      'Look up unknown numbers claiming to be deliveries, recruiters, or wrong-number texts to check for social footprint, carrier origin, and VoIP flags.',
     points: [
-      ['Primary Focus', 'Phishing & Spam Screening'],
+      ['Primary Focus', 'Phishing & Identity Screening'],
       ['Speed', 'Instant Browser Lookup'],
-      ['Action', 'Answer, Ignore, or Block'],
+      ['Action', 'Verify, Ignore, or Block'],
     ],
     icon: MessageSquareWarning,
   },
@@ -481,11 +484,11 @@ const USE_CASES = [
     id: 'marketplace',
     label: 'Buying & Selling',
     badge: 'Deal Context',
-    title: 'Verifying Buyers, Sellers & Contacts',
+    title: 'Verifying Buyers, Sellers & Remote Contacts',
     description:
-      'Add an extra layer of due diligence when coordinating meetups, remote deals, or freelance inquiries.',
+      'Corroborate linked public social profiles, associated names, and carrier origin before coordinating meetups, deposits, or freelance deals.',
     points: [
-      ['Primary Focus', 'Contact Verification'],
+      ['Primary Focus', 'Social & Contact Verification'],
       ['Line Signal', 'Carrier & Region Match'],
       ['Privacy', 'Opt-Out Registry Supported'],
     ],
@@ -495,12 +498,12 @@ const USE_CASES = [
     id: 'family',
     label: 'Family & General',
     badge: 'Everyday Use',
-    title: 'Quick Context for Everyday Numbers',
+    title: 'Quick Identity & Carrier Context Worldwide',
     description:
-      'Look up unfamiliar numbers across countries cleanly on desktop or mobile with clear legal and privacy boundaries.',
+      'Look up unfamiliar numbers across 190+ countries cleanly on desktop or mobile with transparent one-time passes and clear privacy boundaries.',
     points: [
-      ['Primary Focus', 'General Lookup Context'],
-      ['Coverage', '200+ Country Codes'],
+      ['Primary Focus', 'Public Profiles & Carrier Intel'],
+      ['Coverage', '190+ Country Codes'],
       ['Compliance', 'Not for FCRA Screening'],
     ],
     icon: Users,
@@ -1035,8 +1038,7 @@ export default function NumoraHome() {
           </h1>
 
           <p className="text-zinc-400 max-w-xl mx-auto text-sm sm:text-base leading-relaxed px-1">
-            Enter any international number to inspect live carrier routing, hardware SIM vs. VoIP
-            burner line type, and scam risk signals in seconds, without notifying the owner.
+            Enter any international number to uncover publicly indexed social media profiles, associated names, live carrier routing, and VoIP burner signals in seconds, without notifying the owner.
           </p>
         </div>
 
@@ -1319,10 +1321,10 @@ export default function NumoraHome() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h3 className="text-xs font-mono font-semibold uppercase tracking-[0.16em] text-[#8aa5d6]">
-                    Deep Telecom, VoIP & Line Activity Forensics
+                    Social Media Profiles, Identity & Deep Telecom Forensics
                   </h3>
                   <p className="text-xs text-zinc-400 mt-1">
-                    Multi-layer carrier routing, virtual burner classification, and live reachability telemetry
+                    Publicly indexed social profiles (LinkedIn, Facebook, X, GitHub), associated identity records, carrier routing, and live reachability telemetry
                   </p>
                 </div>
                 <span
@@ -1376,36 +1378,69 @@ export default function NumoraHome() {
                         </div>
 
                         {!unlocked ? (
-                          <div className="space-y-3">
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05]">
-                                <span className="text-zinc-400 block">Associated Name</span>
-                                <span className="font-semibold text-white mt-1 block">
+                          <div className="space-y-3.5">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                              {[
+                                { net: 'LinkedIn', role: 'Professional Profile', status: 'Graph Indexed' },
+                                { net: 'Facebook', role: 'Public Account', status: 'Graph Indexed' },
+                                { net: 'Instagram', role: 'Social Profile', status: 'Graph Indexed' },
+                                { net: 'X / Twitter', role: 'Social Handle', status: 'Graph Indexed' },
+                                { net: 'TikTok', role: 'Creator Profile', status: 'Graph Indexed' },
+                                { net: 'GitHub', role: 'Developer Profile', status: 'Graph Indexed' },
+                              ].map((card) => (
+                                <div
+                                  key={card.net}
+                                  className="flex items-center justify-between gap-2.5 p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]"
+                                >
+                                  <div className="flex items-center gap-2.5 min-w-0">
+                                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#4d6fa9]/45 to-white/10 border border-white/15 shrink-0" />
+                                    <div className="min-w-0">
+                                      <div className="text-xs font-semibold text-white truncate">{card.net}</div>
+                                      <div className="font-mono text-[11px] text-zinc-400 truncate">
+                                        @••••••• · {card.role}
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#4d6fa9]/15 border border-[#8aa5d6]/25 text-[#b7cceb] shrink-0">
+                                    {card.status}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {['YouTube', 'Reddit', 'Pinterest', 'Stack Overflow', 'Medium', 'Tumblr'].map(
+                                (extra) => (
+                                  <span
+                                    key={extra}
+                                    className="px-2.5 py-0.5 rounded-full text-[11px] bg-white/[0.03] border border-white/[0.07] text-zinc-400"
+                                  >
+                                    {extra}
+                                  </span>
+                                )
+                              )}
+                              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#4d6fa9]/18 border border-[#8aa5d6]/30 text-[#b7cceb]">
+                                +10 More Networks
+                              </span>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                              <div className="p-2.5 rounded-xl bg-white/[0.025] border border-white/[0.05]">
+                                <span className="text-zinc-400 block text-[11px]">Associated Name</span>
+                                <span className="font-semibold text-white mt-0.5 block">
                                   ••••••• •••••••
                                 </span>
                               </div>
-                              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05]">
-                                <span className="text-zinc-400 block">Role & Organization</span>
-                                <span className="font-semibold text-white mt-1 block">
+                              <div className="p-2.5 rounded-xl bg-white/[0.025] border border-white/[0.05]">
+                                <span className="text-zinc-400 block text-[11px]">Role & Organization</span>
+                                <span className="font-semibold text-white mt-0.5 block">
                                   ••••••••••••
                                 </span>
                               </div>
-                              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05]">
-                                <span className="text-zinc-400 block">Linked Emails</span>
-                                <span className="font-semibold text-white mt-1 block">
+                              <div className="p-2.5 rounded-xl bg-white/[0.025] border border-white/[0.05]">
+                                <span className="text-zinc-400 block text-[11px]">Linked Emails</span>
+                                <span className="font-semibold text-white mt-0.5 block">
                                   ••••••@••••••.com
                                 </span>
                               </div>
-                            </div>
-                            <div className="flex flex-wrap gap-2">
-                              {['LinkedIn', 'Facebook', 'X / Twitter', 'GitHub'].map((net) => (
-                                <span
-                                  key={net}
-                                  className="px-3 py-1 rounded-full text-[11px] bg-white/[0.04] border border-white/[0.08] text-zinc-300"
-                                >
-                                  {net} · ••••••
-                                </span>
-                              ))}
                             </div>
                           </div>
                         ) : idp?.matched ? (
@@ -1746,8 +1781,7 @@ export default function NumoraHome() {
                           Deep Telemetry Redacted
                         </h4>
                         <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                          Unlock this dossier to reveal the full burner verdict, live reachability
-                          score, and carrier billing metadata for{' '}
+                          Unlock this dossier to reveal matched social media profiles, associated name & emails, VoIP burner verdict, and live reachability score for{' '}
                           <span className="font-mono text-zinc-200 tabular-nums">{result.e164}</span>.
                         </p>
                       </div>
@@ -1811,8 +1845,7 @@ export default function NumoraHome() {
                           <span className="text-[#8aa5d6] tabular-nums">{result.e164}</span>
                         </h4>
                         <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-                          Unlock this subscriber record immediately and keep extra credits for future
-                          lookups. Pay once and use credits anytime.
+                          Unlock matched public social media profiles, associated identity details, and full VoIP forensics immediately, plus extra credits for future lookups.
                         </p>
                       </div>
                     </div>
@@ -1892,7 +1925,7 @@ export default function NumoraHome() {
                           </li>
                           <li className="flex items-center gap-2">
                             <CheckCircle2 className="w-3.5 h-3.5 text-[#8aa5d6] shrink-0" />
-                            <span>Directory status, national format & regional routing</span>
+                            <span>Public social media profiles, associated name & linked emails</span>
                           </li>
                           <li className="flex items-center gap-2">
                             <CheckCircle2 className="w-3.5 h-3.5 text-[#8aa5d6] shrink-0" />
@@ -1972,7 +2005,7 @@ export default function NumoraHome() {
                           </li>
                           <li className="flex items-center gap-2">
                             <CheckCircle2 className="w-3.5 h-3.5 text-[#8aa5d6] shrink-0" />
-                            <span>One-time payment · Instant dossier reveal</span>
+                            <span>Public social media profiles, full VoIP forensics & instant reveal</span>
                           </li>
                         </ul>
                       </div>
@@ -2051,9 +2084,7 @@ export default function NumoraHome() {
                 What Can NumoraLookup Reveal About a Phone Number?
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 mt-2.5 leading-relaxed">
-                Every phone number carries routing, carrier, and reputation signals. NumoraLookup organizes
-                line metadata and risk indicators into clear fields before you decide to reply or
-                trust an unknown caller.
+                Every phone number leaves carrier, routing, and public online signals. NumoraLookup organizes matched social media profiles, associated identity clues, VoIP status, and risk indicators into one clean dossier before you reply.
               </p>
             </div>
 
@@ -2210,7 +2241,7 @@ export default function NumoraHome() {
                   Verify unknown numbers before sharing personal details
                 </h3>
                 <p className="text-sm text-zinc-400 mt-2 leading-relaxed">
-                  Check whether a new match, buyer, or recruiter is texting from a real mobile carrier or an anonymous disposable app.
+                  Check whether a new match, buyer, or recruiter links to real public social media profiles and a physical mobile carrier—or an anonymous disposable VoIP app.
                 </p>
               </div>
             </div>

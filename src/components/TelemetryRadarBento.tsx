@@ -256,8 +256,7 @@ export default function TelemetryRadarBento() {
           Precision carrier intelligence, zero guesswork.
         </h2>
         <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-          Inspect real-time line routing, burner gateways, and scam indicators in seconds, without
-          alerting the caller.
+          Inspect real-time line routing, publicly indexed social media profiles, burner gateways, and scam indicators in seconds, without alerting the caller.
         </p>
       </div>
 
@@ -629,8 +628,7 @@ export default function TelemetryRadarBento() {
                 Every lookup, with real routing proof
               </h3>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                See carrier name, Non-Fixed VoIP classification, region, and scam risk upfront,
-                with optional one-time passes and zero recurring subscriptions.
+                See carrier name, Non-Fixed VoIP classification, region, and scam risk upfront, then unlock matched social media profiles, associated names, and full forensics with one-time passes.
               </p>
             </div>
             <div className="hidden sm:flex items-center gap-1.5 shrink-0 pb-1">

@@ -185,6 +185,9 @@ export function SiteHeader() {
 
           {/* Desktop & Tablet: Pricing, Blog, Dashboard, then Credits */}
           <nav className="hidden sm:flex items-center gap-2.5 shrink-0">
+            <Link href="/social-media-lookup" className={navLinkClass}>
+              Social Lookup
+            </Link>
             <a href="/pricing" className={navLinkClass}>
               Pricing
             </a>
@@ -223,6 +226,13 @@ export function SiteHeader() {
         {/* Phone Dropdown Menu */}
         {mobileMenuOpen && (
           <div className="sm:hidden border-t border-white/[0.08] bg-[#1b1d23]/95 backdrop-blur-md rounded-b-2xl px-4 py-3 space-y-1.5">
+            <Link
+              href="/social-media-lookup"
+              onClick={() => setMobileMenuOpen(false)}
+              className={mobileNavLinkClass}
+            >
+              Social Media Lookup
+            </Link>
             <a
               href="/pricing"
               onClick={() => setMobileMenuOpen(false)}
@@ -289,6 +299,9 @@ export function SiteFooter() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-zinc-400">
+            <Link href="/social-media-lookup" className="hover:text-white numora-link">
+              Social Media Lookup
+            </Link>
             <Link href="/terms" className="hover:text-white numora-link">
               Terms of Service
             </Link>

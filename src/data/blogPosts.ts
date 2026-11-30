@@ -18,6 +18,56 @@
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "how-to-find-social-media-accounts-by-phone-number",
+    title: "How to Find Someone's Social Media Accounts by Phone Number (2026 Guide)",
+    description:
+      "Learn how to find publicly indexed LinkedIn, Facebook, X/Twitter, and GitHub profiles linked to a phone number—without notifying the owner or paying for a monthly subscription.",
+    category: "Social Media Lookup",
+    readTime: "6 min read",
+    publishedAt: "2026-11-30",
+    keywords: [
+      "find social media accounts by phone number",
+      "how to find someones social media with their phone number",
+      "reverse phone lookup social media",
+      "find linkedin profile by phone number",
+    ],
+    sections: [
+      {
+        heading: "Why Phone Numbers Connect to Public Social Media Profiles",
+        body: [
+          "Most people use the same primary mobile number across professional networks, public social profiles, and work directories. When those profiles or contact records are publicly indexed, a reverse phone-to-identity search can match the phone number to associated names, job titles, email addresses, and social media URLs.",
+          "Before meeting a dating match in person, sending money to an online seller, or replying to an unfamiliar text, checking whether a phone number connects to a real online footprint takes less than ten seconds.",
+        ],
+      },
+      {
+        heading: "3 Ways to Check Social Media Profiles From a Phone Number",
+        body: [
+          "1. Run a Dedicated Reverse Phone-to-Social Lookup: Tools like NumoraLookup (/social-media-lookup) cross-reference the E.164 phone number against global public identity and workforce records to surface matched LinkedIn, Facebook, X/Twitter, and GitHub profiles alongside carrier telemetry.",
+          "2. Check Whether the Line Is a Real SIM or a VoIP Burner: If a number returns zero social profiles and resolves to a non-fixed VoIP app like TextNow or Google Voice, you are likely dealing with a disposable burner line rather than someone's real primary number.",
+          "3. Verify Name and Location Consistency: Comparing the associated name, city, and job role returned on an unlocked report against what a caller or online profile claims helps expose impersonators immediately.",
+        ],
+      },
+      {
+        heading: "Avoid Monthly Subscription Traps",
+        body: [
+          "Traditional people-search sites often advertise a $1 lookup and then charge $30 to $40 every month automatically. NumoraLookup uses one-time credit passes starting at $7.95 with zero recurring billing, and searches never alert or notify the phone owner.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can you find someone's social media with just their phone number?",
+        answer:
+          "Yes, when their phone number is linked to publicly indexed social or workforce records. NumoraLookup checks global public identity graphs to return matched LinkedIn, Facebook, X/Twitter, and GitHub profiles when available.",
+      },
+      {
+        question: "Does searching a phone number notify the person?",
+        answer:
+          "No. Reverse phone lookups run passively against indexed records and never send a text, call, or alert to the target phone.",
+      },
+    ],
+  },
+  {
     slug: "how-to-spot-voip-burner-number-scam",
     title: "How to Spot a VoIP Burner Number (Google Voice & TextNow) Before You Reply",
     description:

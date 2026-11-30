@@ -334,8 +334,7 @@ export default function AppleFeatureShowcase() {
                 One-time passes. Zero monthly subscriptions.
               </h3>
               <p className="text-sm text-zinc-400 mt-2 leading-relaxed">
-                Free carrier telemetry upfront. Unlock deeper dossiers with one-time passes, never
-                $39/mo recurring billing.
+                Free carrier telemetry upfront. Unlock publicly indexed social media profiles, associated names, linked emails, and deep forensics with one-time passes, never $39/mo recurring billing.
               </p>
               <a
                 href="/pricing"

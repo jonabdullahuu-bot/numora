@@ -171,9 +171,7 @@ export default function PricingPage() {
             Pay Once. Unlock Reports Anytime.
           </h1>
           <p className="text-zinc-400 text-base leading-relaxed">
-            Every NumoraLookup Pass is a one-time payment with no monthly subscription. Check
-            carrier routing, VoIP vs. mobile line type, prepaid status, and activity scores across
-            200+ countries.
+            Every NumoraLookup Pass is a one-time payment with no monthly subscription. Unlock publicly indexed social media profiles (LinkedIn, Facebook, X, GitHub), associated names and emails, carrier routing, VoIP burner detection, and live activity scores across 190+ countries.
           </p>
         </div>
 
@@ -251,11 +249,11 @@ export default function PricingPage() {
                 </li>
                 <li className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#8aa5d6] shrink-0" />
-                  <span>Carrier, VoIP/burner & prepaid telemetry</span>
+                  <span>Public social media profiles, associated name & linked emails</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#8aa5d6] shrink-0" />
-                  <span>No account signup required · Multi-device ready</span>
+                  <span>Carrier, VoIP burner, prepaid & live activity telemetry</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#8aa5d6] shrink-0" />
@@ -310,11 +308,11 @@ export default function PricingPage() {
                 </li>
                 <li className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#8aa5d6] shrink-0" />
-                  <span>Carrier, VoIP/burner & prepaid telemetry</span>
+                  <span>Public social media profiles, associated name & linked emails</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#8aa5d6] shrink-0" />
-                  <span>No account signup required · Multi-device ready</span>
+                  <span>Carrier, VoIP burner, prepaid & live activity telemetry</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#8aa5d6] shrink-0" />
@@ -363,6 +361,8 @@ export default function PricingPage() {
                 ["Mobile, Landline & Basic Line Type", "Included", "Included"],
                 ["Primary Carrier / Network Operator", "Included", "Included"],
                 ["Country, Region & Headline Risk Tier", "Included", "Included"],
+                ["Public Social Media Profiles (LinkedIn, Facebook, X, GitHub)", "Redacted", "Unlocked"],
+                ["Associated Name, Job Role, Company & Linked Emails", "Redacted", "Unlocked"],
                 ["Non-Fixed VoIP & Burner App Verdict (TextNow / Google Voice)", "Redacted", "Unlocked"],
                 ["Live Line Activity & Reachability Score (0–100)", "Redacted", "Unlocked"],
                 ["Prepaid vs. Postpaid Contract Billing Status", "Redacted", "Unlocked"],
@@ -379,6 +379,51 @@ export default function PricingPage() {
                   <div className="col-span-3 sm:col-span-3 text-center font-semibold text-[#9cb6e0]">
                     {paidVal}
                   </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* One-Time Pass vs. Monthly Subscription Sites */}
+        <section className="max-w-4xl mx-auto pt-2 space-y-5">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8aa5d6]">
+              Why Pay Once Beats Subscriptions
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              NumoraLookup vs. Monthly Subscription Sites
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Unlike traditional social lookup and people-search sites (such as Social Catfish or
+              Spokeo) that charge $28–$40+/month automatically, NumoraLookup uses transparent
+              one-time credit passes.
+            </p>
+          </div>
+
+          <div className="rounded-3xl bg-[#1b1d23] border border-white/[0.09] apple-card overflow-hidden">
+            <div className="grid grid-cols-12 px-5 py-3.5 border-b border-white/[0.08] bg-[#141519] text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+              <div className="col-span-4">Comparison</div>
+              <div className="col-span-4 text-center text-[#9cb6e0]">NumoraLookup Pass</div>
+              <div className="col-span-4 text-center">Subscription Sites</div>
+            </div>
+            <div className="divide-y divide-white/[0.06] text-xs sm:text-sm">
+              {[
+                ["Pricing Structure", "$7.95 One-Time (4 Credits)", "$28–$40+/mo Auto-Renewal"],
+                ["Social Profile Discovery", "LinkedIn, Facebook, X, GitHub", "Locked behind monthly plan"],
+                ["International Numbers", "190+ Countries Supported", "Primarily US-only records"],
+                ["Account / Cancellation", "Zero signup · Nothing to cancel", "Account & cancellation hoops"],
+                ["Target Privacy", "100% Passive · Never Notifies", "Varies by provider"],
+              ].map(([label, numoraVal, otherVal]) => (
+                <div
+                  key={label}
+                  className="grid grid-cols-12 items-center px-5 py-3.5 gap-2 hover:bg-white/[0.02] transition"
+                >
+                  <div className="col-span-4 text-zinc-200 font-medium">{label}</div>
+                  <div className="col-span-4 text-center font-semibold text-[#9cb6e0]">
+                    {numoraVal}
+                  </div>
+                  <div className="col-span-4 text-center text-zinc-400">{otherVal}</div>
                 </div>
               ))}
             </div>
@@ -488,7 +533,7 @@ export default function PricingPage() {
                 {
                   "@type": "Product",
                   "name": "NumoraLookup One-Time Lookup Passes",
-                  "description": "One-time reverse phone lookup and VoIP burner forensic credit passes with no subscription.",
+                  "description": "One-time reverse phone lookup passes for discovering publicly indexed social media profiles, associated identity details, and VoIP burner forensics with no subscription.",
                   "brand": { "@type": "Brand", "name": "NumoraLookup" },
                   "offers": [
                     {

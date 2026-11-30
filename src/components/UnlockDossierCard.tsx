@@ -363,7 +363,7 @@ export default function UnlockDossierCard({
                       </li>
                       <li className="flex items-center gap-2">
                         <span className="text-[#7fa4f2] font-bold">✓</span>
-                        Owner name, email & registered address
+                        Public social media profiles, name & linked emails
                       </li>
                     </ul>
                   </div>
@@ -429,7 +429,7 @@ export default function UnlockDossierCard({
                       </li>
                       <li className="flex items-center gap-2">
                         <span className="text-[#7fa4f2] font-bold">✓</span>
-                        Full identity, carrier & fraud risk dossier
+                        Social media profiles, full identity & VoIP risk dossier
                       </li>
                     </ul>
                   </div>

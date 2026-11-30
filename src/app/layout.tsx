@@ -27,11 +27,10 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   title: {
-    default: "NumoraLookup | Reverse Phone Lookup, VoIP & Carrier Check (No Subscription)",
+    default: "NumoraLookup - Reverse Phone Lookup, Social Media Profiles & VoIP Detector",
     template: "%s | NumoraLookup",
   },
-  description:
-    "Check any unknown phone number in seconds with zero subscriptions or fake loading bars. Detect Google Voice & TextNow VoIP burners, carrier routing, and scam risk 100% privately.",
+  description: "Run a private reverse phone lookup across 190+ countries. Discover publicly indexed social media profiles (LinkedIn, Facebook, X, GitHub), associated names, linked emails, carrier routing, and VoIP burner signals.",
   keywords: [
     "NumoraLookup",
     "reverse phone lookup",
@@ -53,8 +52,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "NumoraLookup | Instant VoIP, Carrier & Scam Phone Lookup (No Subscription)",
-    description:
-      "Inspect carrier routing, mobile vs. VoIP burner line type, and scam risk signals for any phone number in seconds. Owner is never notified.",
+    description: "Run a private reverse phone lookup across 190+ countries. Discover publicly indexed social media profiles (LinkedIn, Facebook, X, GitHub), associated names, linked emails, carrier routing, and VoIP burner signals.",
     url: "/",
     siteName: "NumoraLookup",
     type: "website",
@@ -62,8 +60,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "NumoraLookup | Instant VoIP & Carrier Phone Lookup",
-    description:
-      "Detect Google Voice & TextNow burners, verify carriers, and check scam risk in seconds. No monthly subscriptions.",
+    description: "Run a private reverse phone lookup across 190+ countries. Discover publicly indexed social media profiles (LinkedIn, Facebook, X, GitHub), associated names, linked emails, carrier routing, and VoIP burner signals.",
   },
 };
 
