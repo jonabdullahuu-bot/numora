@@ -2,6 +2,9 @@
 import { parsePhoneNumberFromString } from 'libphonenumber-js';
 import { supabaseAdmin } from '@/lib/supabase';
 import { buildDemoReport, fetchGlobalPhoneData, PhoneReport } from '@/lib/phoneLookup';
+import { enrichWithPeopleDataLabs, PdlIdentityProfile } from '@/lib/pdlLookup';
+
+type EnrichedPhoneReport = PhoneReport & { identityProfile?: PdlIdentityProfile | null };
 
 const CACHE_TTL_MS = 14 * 24 * 60 * 60 * 1000; // 14 days
 const rateBucket = new Map<string, { count: number; resetAt: number }>();
@@ -195,7 +198,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Check fresh 14-day cache before spending a Trestle query
-    let report: PhoneReport | null = null;
+    let report: EnrichedPhoneReport | null = null;
     try {
       const { data: cached } = await supabaseAdmin
         .from('phone_cache')
@@ -206,7 +209,7 @@ export async function POST(req: NextRequest) {
       if (cached?.raw_report && cached?.updated_at) {
         const ageMs = Date.now() - new Date(cached.updated_at).getTime();
         if (ageMs >= 0 && ageMs < CACHE_TTL_MS && cached.raw_report.dataSource === 'trestle') {
-          report = cached.raw_report as PhoneReport;
+          report = cached.raw_report as EnrichedPhoneReport;
         }
       }
     } catch {
@@ -267,14 +270,47 @@ export async function POST(req: NextRequest) {
     }
 
     if (isUnlocked) {
+      if (!report.identityProfile && process.env.PDL_API_KEY?.trim()) {
+        const pdlProfile = await enrichWithPeopleDataLabs(e164);
+        if (pdlProfile) {
+          report = {
+            ...report,
+            identityProfile: pdlProfile,
+            ownerName: pdlProfile.fullName || report.ownerName,
+            ownerEmail: pdlProfile.emails[0] || report.ownerEmail,
+            ownerAddress: pdlProfile.locationName || report.ownerAddress,
+          };
+
+          try {
+            await supabaseAdmin.from('phone_cache').upsert({
+              e164_number: report.e164,
+              country_code: report.country,
+              carrier: report.carrier,
+              line_type: report.lineType,
+              city: report.location,
+              owner_name: report.ownerName,
+              owner_email: report.ownerEmail,
+              owner_address: report.ownerAddress,
+              raw_report: report,
+              updated_at: new Date().toISOString(),
+            });
+          } catch {
+            // non-fatal cache update error
+          }
+        }
+      }
+
       return NextResponse.json({ unlocked: true, report, walletState });
     }
+
+    const { identityProfile: _redactedIdentity, ...safePreviewReport } = report;
 
     return NextResponse.json({
       unlocked: false,
       walletState,
       report: {
-        ...report,
+        ...safePreviewReport,
+        identityProfile: null,
         isPrepaid: null,
         activityScore: null,
         activityStatus: 'Locked, Unlock full dossier to view 0–100 activity telemetry',

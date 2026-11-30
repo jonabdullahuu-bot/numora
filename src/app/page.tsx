@@ -1352,6 +1352,144 @@ export default function NumoraHome() {
                       : '',
                   ].join(' ')}
                 >
+                  {/* Identity & Social Media Footprint (People Data Labs) */}
+                  {(() => {
+                    const idp = (result as any)?.identityProfile;
+                    const profiles = Array.isArray(idp?.profiles) ? idp.profiles : [];
+                    const emails = Array.isArray(idp?.emails) ? idp.emails : [];
+
+                    return (
+                      <div className="rounded-2xl border border-[#8aa5d6]/25 bg-[#141519] p-5 space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3">
+                          <h4 className="text-xs font-bold uppercase tracking-wider text-[#9cb6e0]">
+                            Identity & Social Media Footprint
+                          </h4>
+                          <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#4d6fa9]/15 border border-[#8aa5d6]/25 text-[#b7cceb]">
+                            {!unlocked
+                              ? 'Encrypted Identity Graph'
+                              : idp?.matched
+                              ? typeof idp.likelihood === 'number'
+                                ? 'Match Confidence: ' + idp.likelihood + '/10'
+                                : 'Identity Record Matched'
+                              : 'No Public Social Match'}
+                          </span>
+                        </div>
+
+                        {!unlocked ? (
+                          <div className="space-y-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+                                <span className="text-zinc-400 block">Associated Name</span>
+                                <span className="font-semibold text-white mt-1 block">
+                                  ••••••• •••••••
+                                </span>
+                              </div>
+                              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+                                <span className="text-zinc-400 block">Role & Organization</span>
+                                <span className="font-semibold text-white mt-1 block">
+                                  ••••••••••••
+                                </span>
+                              </div>
+                              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+                                <span className="text-zinc-400 block">Linked Emails</span>
+                                <span className="font-semibold text-white mt-1 block">
+                                  ••••••@••••••.com
+                                </span>
+                              </div>
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                              {['LinkedIn', 'Facebook', 'X / Twitter', 'GitHub'].map((net) => (
+                                <span
+                                  key={net}
+                                  className="px-3 py-1 rounded-full text-[11px] bg-white/[0.04] border border-white/[0.08] text-zinc-300"
+                                >
+                                  {net} · ••••••
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        ) : idp?.matched ? (
+                          <div className="space-y-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                                <span className="text-zinc-400 block">Associated Name</span>
+                                <span className="font-semibold text-white text-sm mt-1 block">
+                                  {idp.fullName || 'Not publicly listed'}
+                                </span>
+                              </div>
+                              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                                <span className="text-zinc-400 block">Role & Organization</span>
+                                <span className="font-semibold text-white text-sm mt-1 block">
+                                  {[idp.jobTitle, idp.jobCompany].filter(Boolean).join(' - ') ||
+                                    'Not publicly listed'}
+                                </span>
+                              </div>
+                              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                                <span className="text-zinc-400 block">Reported Location</span>
+                                <span className="font-semibold text-white text-sm mt-1 block">
+                                  {idp.locationName || result.location}
+                                </span>
+                              </div>
+                            </div>
+
+                            {emails.length > 0 && (
+                              <div className="space-y-1.5">
+                                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 block">
+                                  Associated Email Addresses
+                                </span>
+                                <div className="flex flex-wrap gap-2">
+                                  {emails.map((email: string) => (
+                                    <span
+                                      key={email}
+                                      className="font-mono text-xs px-3 py-1.5 rounded-lg bg-[#1b1d23] border border-white/[0.08] text-zinc-200"
+                                    >
+                                      {email}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+
+                            <div className="space-y-2">
+                              <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 block">
+                                Discovered Social & Public Profiles ({profiles.length})
+                              </span>
+                              {profiles.length > 0 ? (
+                                <div className="flex flex-wrap gap-2">
+                                  {profiles.map((p: any) => (
+                                    <a
+                                      key={p.url}
+                                      href={p.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#4d6fa9]/14 hover:bg-[#4d6fa9]/24 border border-[#8aa5d6]/30 text-xs font-semibold text-[#c7daf5] transition"
+                                    >
+                                      <span>{p.network}</span>
+                                      {p.username && (
+                                        <span className="text-zinc-400 font-normal">@{p.username}</span>
+                                      )}
+                                      <span aria-hidden="true">↗</span>
+                                    </a>
+                                  ))}
+                                </div>
+                              ) : (
+                                <p className="text-xs text-zinc-400">
+                                  Identity record matched, but no public social media URLs are indexed for this line.
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        ) : (
+                          <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                            No public social media or workforce profiles are publicly indexed for{' '}
+                            <span className="font-mono text-zinc-200">{result.e164}</span>. Disposable
+                            VoIP numbers, prepaid SIMs, and private numbers often have no public identity graph.
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })()}
+
                   {/* Module 1: Overall Risk & Scam Verdict Banner */}
                   <div
                     className={[
@@ -1602,7 +1740,7 @@ export default function NumoraHome() {
                       </div>
                       <div className="space-y-1.5">
                         <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#4d6fa9]/15 border border-[#8aa5d6]/25 text-[10px] font-mono uppercase tracking-[0.16em] text-[#9cb6e0]">
-                          4 Forensic Modules Locked
+                          5 Forensic & Identity Modules Locked
                         </div>
                         <h4 className="text-lg sm:text-xl font-bold text-white tracking-tight">
                           Deep Telemetry Redacted
@@ -1629,7 +1767,7 @@ export default function NumoraHome() {
                         </div>
                         <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141519] border border-white/[0.06]">
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#8aa5d6] shrink-0" />
-                          <span className="truncate">E.164 & Safety Audit</span>
+                          <span className="truncate">Name & Social Profiles</span>
                         </div>
                       </div>
 
