@@ -1,19 +1,13 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { initializePaddle, Paddle } from "@paddle/paddle-js";
 import { COUNTRY_CODES, CountryOption } from "@/lib/countryCodes";
-import {
-  Search,
-  Lock,
-  CheckCircle2,
-  ShieldCheck,
-  ShieldAlert,
-  ArrowRight,
-  Sparkles,
-  ChevronDown,
-  PhoneCall,
-} from "@/components/NumoraIcons";
+import IntelligenceDossier, {
+  PassWallet,
+  WALLET_STORAGE_KEY,
+} from "@/components/IntelligenceDossier";
+import { Search, ChevronDown, PhoneCall } from "@/components/NumoraIcons";
 
 const SOCIAL_SCAN_STAGES = [
   "Validating international E.164 numbering plan...",
@@ -44,28 +38,49 @@ function buildInternationalNumber(dialCode: string, rawInput: string): string {
 }
 
 export default function SocialLookupClient() {
+  const [paddle, setPaddle] = useState<Paddle>();
   const [selectedCountry, setSelectedCountry] = useState<CountryOption>(COUNTRY_CODES[0]);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [countrySearch, setCountrySearch] = useState("");
   const [phoneInput, setPhoneInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [scanStageIndex, setScanStageIndex] = useState(0);
-  const [unlocking, setUnlocking] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<any>(null);
   const [unlocked, setUnlocked] = useState(false);
-  const [credits, setCredits] = useState<number>(0);
-  const [accessToken, setAccessToken] = useState<string>("");
+
+  const [selectedPlan, setSelectedPlan] = useState<"single" | "pro">("pro");
+  const [checkoutOpening, setCheckoutOpening] = useState<"single" | "pro" | null>(null);
+  const [verifyingPayment, setVerifyingPayment] = useState(false);
+  const [paymentStatusMessage, setPaymentStatusMessage] = useState<string>("");
+  const [wallet, setWallet] = useState<PassWallet | null>(null);
 
   const pickerRef = useRef<HTMLDivElement | null>(null);
+  const activeTargetNumberRef = useRef<string>("");
+  const activePlanRef = useRef<"single" | "pro">("pro");
+
+  useEffect(() => {
+    activePlanRef.current = selectedPlan;
+  }, [selectedPlan]);
+
+  const persistWallet = (next: PassWallet) => {
+    setWallet(next);
+    try {
+      window.localStorage.setItem(WALLET_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem("numora_pass_wallet_v1");
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (parsed?.accessToken) setAccessToken(parsed.accessToken);
-      if (typeof parsed?.creditsRemaining === "number") setCredits(parsed.creditsRemaining);
+      const saved = window.localStorage.getItem(WALLET_STORAGE_KEY);
+      if (saved) {
+        const parsed: PassWallet = JSON.parse(saved);
+        if (parsed?.transactionId || parsed?.accessToken) {
+          setWallet(parsed);
+        }
+      }
     } catch {
       // ignore storage errors
     }
@@ -94,6 +109,134 @@ export default function SocialLookupClient() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const runLookup = async (
+    targetNumber: string,
+    txId?: string,
+    accessToken?: string,
+    onlyIfAlreadyUnlocked = false
+  ) => {
+    setError("");
+    setPaymentStatusMessage("");
+    setLoading(true);
+    activeTargetNumberRef.current = targetNumber;
+
+    try {
+      const res = await fetch("/api/lookup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          rawNumber: targetNumber,
+          transactionId: txId,
+          accessToken,
+          onlyIfAlreadyUnlocked,
+        }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data?.error || "Unable to complete lookup.");
+        setResult(null);
+      } else {
+        setResult(data.report);
+        setUnlocked(Boolean(data.unlocked));
+        if (data.walletState) {
+          persistWallet(data.walletState);
+        }
+      }
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN) {
+      initializePaddle({
+        environment:
+          process.env.NEXT_PUBLIC_PADDLE_ENV === "production" ? "production" : "sandbox",
+        token: process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
+        eventCallback: async (event) => {
+          const payload = (event as any)?.data as
+            | { transaction_id?: string; custom_data?: Record<string, unknown> }
+            | undefined;
+
+          if (event?.name === "checkout.completed" && payload?.transaction_id) {
+            const txId = String(payload.transaction_id);
+            const customData = payload.custom_data || {};
+            const planHint: "single" | "pro" =
+              customData.planType === "single_report" || customData.planId === "single"
+                ? "single"
+                : customData.planType === "pro_pass" || customData.planId === "pro"
+                ? "pro"
+                : activePlanRef.current;
+
+            const targetNum =
+              activeTargetNumberRef.current ||
+              buildInternationalNumber(selectedCountry.dialCode, phoneInput);
+
+            setCheckoutOpening(null);
+            setVerifyingPayment(true);
+            setPaymentStatusMessage("Verifying your Paddle receipt and unlocking full dossier...");
+
+            try {
+              const verifyRes = await fetch("/api/verify-payment", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  transactionId: txId,
+                  e164Number: targetNum,
+                  planHint,
+                }),
+              });
+              const verifyData = await verifyRes.json().catch(() => ({}));
+
+              const granted = Number(
+                verifyData?.creditsGranted || (planHint === "pro" ? 12 : 4)
+              );
+
+              const nextWallet: PassWallet = {
+                accessToken:
+                  typeof verifyData?.accessToken === "string"
+                    ? verifyData.accessToken
+                    : undefined,
+                transactionId: txId,
+                planId: planHint,
+                planLabel:
+                  planHint === "pro" ? "Premium Pass (12 Credits)" : "Standard Pass (4 Credits)",
+                creditsRemaining:
+                  typeof verifyData?.creditsRemaining === "number"
+                    ? verifyData.creditsRemaining
+                    : Math.max(0, granted - 1),
+                unlockedNumbers:
+                  Array.isArray(verifyData?.unlockedNumbers) &&
+                  verifyData.unlockedNumbers.length > 0
+                    ? verifyData.unlockedNumbers
+                    : [targetNum],
+              };
+              persistWallet(nextWallet);
+
+              await runLookup(targetNum, txId, nextWallet.accessToken, true);
+              setPaymentStatusMessage(
+                `Pass verified! ${Math.max(0, granted - 1)} bonus ${
+                  Math.max(0, granted - 1) === 1 ? "credit" : "credits"
+                } added to your session.`
+              );
+            } catch {
+              await runLookup(targetNum, txId);
+            } finally {
+              setVerifyingPayment(false);
+            }
+          } else if (event?.name === "checkout.closed") {
+            setCheckoutOpening(null);
+          }
+        },
+      }).then((paddleInstance) => {
+        if (paddleInstance) setPaddle(paddleInstance);
+      });
+    }
+  }, [selectedCountry.dialCode, phoneInput]);
+
   const filteredCountries = useMemo(() => {
     const q = countrySearch.trim().toLowerCase();
     if (!q) return COUNTRY_CODES;
@@ -105,71 +248,136 @@ export default function SocialLookupClient() {
     );
   }, [countrySearch]);
 
-  const runSearch = async (overrideFull?: string, spendCredit = false) => {
-    const rawToUse = (overrideFull ?? phoneInput).trim();
-    if (!rawToUse) {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!phoneInput.trim()) {
       setError("Enter a phone number to scan for public social media profiles.");
       return;
     }
+    const fullNumber = buildInternationalNumber(selectedCountry.dialCode, phoneInput);
+    const activeTx =
+      wallet && wallet.unlockedNumbers.includes(fullNumber) ? wallet.transactionId : undefined;
+    await runLookup(fullNumber, activeTx, wallet?.accessToken, true);
+  };
 
-    const fullNumber = overrideFull
-      ? overrideFull.trim()
-      : buildInternationalNumber(selectedCountry.dialCode, rawToUse);
-
-    if (spendCredit) {
-      setUnlocking(true);
-    } else {
-      setScanStageIndex(0);
-      setLoading(true);
-      setResult(null);
-    }
-    setError("");
-
+  const handleUseCreditUnlock = async () => {
+    if (!wallet || !result?.e164) return;
+    setVerifyingPayment(true);
+    setPaymentStatusMessage("");
     try {
-      const res = await fetch("/api/lookup", {
+      const verifyRes = await fetch("/api/verify-payment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          rawNumber: fullNumber,
-          accessToken: accessToken || undefined,
-          onlyIfAlreadyUnlocked: !spendCredit,
+          transactionId: wallet.transactionId,
+          e164Number: result.e164,
+          planHint: wallet.planId,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error || "Unable to complete lookup.");
+
+      if (!verifyRes.ok) {
+        const errData = await verifyRes.json().catch(() => ({}));
+        setError(errData?.error || "Could not verify your pass credit.");
+        return;
       }
 
-      setResult(data.report);
-      setUnlocked(Boolean(data.unlocked));
+      const alreadyUnlocked = wallet.unlockedNumbers.includes(result.e164);
+      const nextCredits = alreadyUnlocked
+        ? wallet.creditsRemaining
+        : Math.max(0, wallet.creditsRemaining - 1);
+      const nextNumbers = alreadyUnlocked
+        ? wallet.unlockedNumbers
+        : [...wallet.unlockedNumbers, result.e164];
 
-      if (data.walletState) {
-        setCredits(data.walletState.creditsRemaining ?? 0);
-        try {
-          window.localStorage.setItem("numora_pass_wallet_v1", JSON.stringify(data.walletState));
-        } catch {
-          // ignore
-        }
+      persistWallet({
+        ...wallet,
+        creditsRemaining: nextCredits,
+        unlockedNumbers: nextNumbers,
+      });
+
+      const lookupRes = await fetch("/api/lookup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          rawNumber: result.e164,
+          transactionId: wallet.transactionId,
+          accessToken: wallet.accessToken,
+          onlyIfAlreadyUnlocked: true,
+        }),
+      });
+      const lookupData = await lookupRes.json();
+
+      if (lookupRes.ok && lookupData?.report) {
+        setResult(lookupData.report);
+        setUnlocked(Boolean(lookupData.unlocked));
       }
-    } catch (err: any) {
-      setError(err?.message || "Lookup failed. Please check the number format.");
+
+      setPaymentStatusMessage(
+        `Unlocked ${result.e164} using 1 pass credit (${nextCredits} remaining).`
+      );
+    } catch {
+      setError("Network error while unlocking with credit.");
     } finally {
-      setLoading(false);
-      setUnlocking(false);
+      setVerifyingPayment(false);
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    runSearch();
+  const openPaddleCheckout = (plan: "single" | "pro") => {
+    setSelectedPlan(plan);
+    activePlanRef.current = plan;
+
+    const priceId =
+      plan === "pro"
+        ? process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID
+        : process.env.NEXT_PUBLIC_PADDLE_SINGLE_PRICE_ID;
+
+    if (!priceId) {
+      setError(
+        `Missing ${
+          plan === "pro"
+            ? "NEXT_PUBLIC_PADDLE_PRO_PRICE_ID"
+            : "NEXT_PUBLIC_PADDLE_SINGLE_PRICE_ID"
+        } in .env.local.`
+      );
+      return;
+    }
+
+    if (!paddle) {
+      setError("Paddle checkout is still initializing. Please try again in a moment.");
+      return;
+    }
+
+    setError("");
+    setCheckoutOpening(plan);
+
+    const fullNumber =
+      result?.e164 || buildInternationalNumber(selectedCountry.dialCode, phoneInput);
+    activeTargetNumberRef.current = fullNumber;
+
+    try {
+      paddle.Checkout.open({
+        items: [{ priceId, quantity: 1 }],
+        customData: {
+          searchedNumber: fullNumber,
+          planId: plan,
+          planType: plan === "pro" ? "pro_pass" : "single_report",
+        },
+        settings: {
+          displayMode: "overlay",
+          theme: "dark",
+          locale: "en",
+        },
+      });
+    } catch (err: any) {
+      setCheckoutOpening(null);
+      setError(err?.message || "Unable to launch Paddle checkout.");
+    }
   };
 
-  const idp = result?.identityProfile;
-  const profiles = Array.isArray(idp?.profiles) ? idp.profiles : [];
-  const emails = Array.isArray(idp?.emails) ? idp.emails : [];
-  const redFlags = Array.isArray(result?.redFlags) ? result.redFlags : [];
-  const safetyGuidance = Array.isArray(result?.safetyGuidance) ? result.safetyGuidance : [];
-  const activityScore = typeof result?.activityScore === "number" ? result.activityScore : null;
+  const hasCreditForCurrentNumber =
+    Boolean(wallet) &&
+    ((wallet?.creditsRemaining ?? 0) > 0 ||
+      (result?.e164 && (wallet?.unlockedNumbers ?? []).includes(result.e164)));
 
   return (
     <div className="space-y-6">
@@ -300,342 +508,20 @@ export default function SocialLookupClient() {
         </div>
       )}
 
-      {/* Full Social & Telecom Dossier Card */}
-      {result && (
-        <div className="max-w-3xl mx-auto rounded-3xl bg-[#1b1d23] border border-white/[0.1] p-5 sm:p-7 space-y-5 text-left shadow-2xl animate-fade-up">
-          {/* Header + Carrier Telemetry (Locked Until Unlocked) */}
-          <div className="space-y-4 border-b border-white/[0.08] pb-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#8aa5d6]">
-                  Full Social & Telecom Dossier · Verified E.164
-                </span>
-                <h3 className="text-xl sm:text-2xl font-bold font-mono text-white mt-0.5">
-                  {result.e164}
-                </h3>
-              </div>
-              <span
-                className={`px-3 py-1 rounded-full border text-xs font-semibold ${
-                  !unlocked
-                    ? "bg-white/[0.04] border-white/[0.1] text-zinc-400"
-                    : result.spamRisk === "High"
-                    ? "bg-red-500/15 border-red-500/40 text-red-300"
-                    : result.spamRisk === "Medium"
-                    ? "bg-[#cfa058]/15 border-[#cfa058]/35 text-[#dfc087]"
-                    : "bg-[#4d6fa9]/15 border-[#8aa5d6]/35 text-[#b7cceb]"
-                }`}
-              >
-                {unlocked ? `Fraud Risk: ${result.spamRisk || "Evaluated"}` : "Fraud Risk: Locked"}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-              <div className="p-3 rounded-xl bg-[#141519] border border-white/[0.06]">
-                <span className="text-zinc-500 block text-[11px]">Carrier</span>
-                <span className={unlocked ? "font-semibold text-white mt-0.5 block truncate" : "font-mono text-zinc-400 mt-0.5 block select-none blur-[3px]"}>
-                  {unlocked ? result.carrier : "••••••••••••"}
-                </span>
-              </div>
-              <div className="p-3 rounded-xl bg-[#141519] border border-white/[0.06]">
-                <span className="text-zinc-500 block text-[11px]">Line Type</span>
-                <span className={unlocked ? "font-semibold text-white mt-0.5 block truncate" : "font-mono text-zinc-400 mt-0.5 block select-none blur-[3px]"}>
-                  {unlocked ? result.lineType : "••••••••••"}
-                </span>
-              </div>
-              <div className="p-3 rounded-xl bg-[#141519] border border-white/[0.06]">
-                <span className="text-zinc-500 block text-[11px]">Region</span>
-                <span className={unlocked ? "font-semibold text-white mt-0.5 block truncate" : "font-mono text-zinc-400 mt-0.5 block select-none blur-[3px]"}>
-                  {unlocked ? result.location : "••••••••••"}
-                </span>
-              </div>
-              <div className="p-3 rounded-xl bg-[#141519] border border-white/[0.06]">
-                <span className="text-zinc-500 block text-[11px]">Country</span>
-                <span className={unlocked ? "font-semibold text-white mt-0.5 block truncate" : "font-mono text-zinc-400 mt-0.5 block select-none blur-[3px]"}>
-                  {unlocked ? result.country : "••••••"}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Module 1: Identity & Social Media Footprint */}
-          <div className="rounded-2xl border border-[#8aa5d6]/25 bg-[#141519] p-4 sm:p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#9cb6e0]">
-                Identity & Social Media Footprint
-              </h4>
-              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#4d6fa9]/15 border border-[#8aa5d6]/25 text-[#b7cceb]">
-                {!unlocked
-                  ? "Encrypted Identity Graph"
-                  : idp?.matched
-                  ? typeof idp.likelihood === "number"
-                    ? `Match Confidence: ${idp.likelihood}/10`
-                    : "Identity Record Matched"
-                  : "No Public Social Match"}
-              </span>
-            </div>
-
-            {!unlocked ? (
-              <div className="space-y-3 select-none">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                  {[
-                    { net: "LinkedIn", role: "Professional Profile", badge: "Graph Indexed" },
-                    { net: "Facebook", role: "Public Account", badge: "Graph Indexed" },
-                    { net: "Instagram", role: "Social Profile", badge: "Graph Indexed" },
-                    { net: "X / Twitter", role: "Social Handle", badge: "Graph Indexed" },
-                    { net: "TikTok", role: "Creator Profile", badge: "Graph Indexed" },
-                    { net: "GitHub", role: "Developer Profile", badge: "Graph Indexed" },
-                  ].map((item) => (
-                    <div
-                      key={item.net}
-                      className="flex items-center justify-between gap-2.5 p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]"
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#4d6fa9]/40 to-white/10 border border-white/15 blur-[2px] shrink-0" />
-                        <div className="min-w-0">
-                          <div className="text-xs font-semibold text-white truncate">{item.net}</div>
-                          <div className="font-mono text-[11px] text-zinc-400 blur-[2.5px] truncate">
-                            @••••••• · {item.role}
-                          </div>
-                        </div>
-                      </div>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300 shrink-0">
-                        {item.badge}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                  {["YouTube", "Reddit", "Pinterest", "Stack Overflow", "Medium", "Tumblr"].map(
-                    (extra) => (
-                      <span
-                        key={extra}
-                        className="px-2.5 py-1 rounded-full text-[11px] bg-white/[0.03] border border-white/[0.07] text-zinc-400"
-                      >
-                        {extra}
-                      </span>
-                    )
-                  )}
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#4d6fa9]/18 border border-[#8aa5d6]/30 text-[#b7cceb]">
-                    +10 More Networks
-                  </span>
-                </div>
-              </div>
-            ) : idp?.matched ? (
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-                    <span className="text-zinc-400 block">Associated Name</span>
-                    <span className="font-semibold text-white text-sm mt-1 block">
-                      {idp.fullName || result.ownerName || "Not publicly listed"}
-                    </span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-                    <span className="text-zinc-400 block">Role & Organization</span>
-                    <span className="font-semibold text-white text-sm mt-1 block">
-                      {[idp.jobTitle, idp.jobCompany].filter(Boolean).join(" - ") ||
-                        "Not publicly listed"}
-                    </span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-                    <span className="text-zinc-400 block">Reported Location</span>
-                    <span className="font-semibold text-white text-sm mt-1 block">
-                      {idp.locationName || result.location}
-                    </span>
-                  </div>
-                </div>
-
-                {emails.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
-                    {emails.map((em: string) => (
-                      <span
-                        key={em}
-                        className="font-mono text-xs px-3 py-1.5 rounded-lg bg-[#1b1d23] border border-white/[0.08] text-zinc-200"
-                      >
-                        {em}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {profiles.length > 0 ? (
-                  <div className="flex flex-wrap gap-2">
-                    {profiles.map((p: any) => (
-                      <a
-                        key={p.url}
-                        href={p.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#4d6fa9]/16 hover:bg-[#4d6fa9]/26 border border-[#8aa5d6]/35 text-xs font-semibold text-[#c7daf5] transition"
-                      >
-                        <span>{p.network}</span>
-                        {p.username && (
-                          <span className="text-zinc-400 font-normal">@{p.username}</span>
-                        )}
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-xs text-zinc-400">
-                    Identity matched, but no public social URLs are indexed for this number.
-                  </p>
-                )}
-              </div>
-            ) : (
-              <p className="text-xs sm:text-sm text-zinc-400">
-                No public social media profiles are indexed for{" "}
-                <span className="font-mono text-zinc-200">{result.e164}</span>. Disposable VoIP
-                numbers and private prepaid lines frequently have zero public social footprint.
-              </p>
-            )}
-          </div>
-
-          {/* Module 2 & 3: Telecom Activity, VoIP Forensics & Red Flags */}
-          {!unlocked ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 select-none">
-              <div className="p-4 rounded-2xl bg-[#141519] border border-white/[0.07] space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-300">
-                    Activity & VoIP Telemetry
-                  </span>
-                  <Lock className="w-3.5 h-3.5 text-[#8aa5d6]" />
-                </div>
-                <p className="text-xs text-zinc-500">
-                  0–100 live line reachability score, Non-Fixed VoIP burner verdict, and prepaid
-                  billing status locked in preview.
-                </p>
-              </div>
-              <div className="p-4 rounded-2xl bg-[#141519] border border-white/[0.07] space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-300">
-                    Risk Red Flags & Safety Audit
-                  </span>
-                  <Lock className="w-3.5 h-3.5 text-[#8aa5d6]" />
-                </div>
-                <p className="text-xs text-zinc-500">
-                  Full scam verdict summary, telecom red flags, and tailored caller safety guidance
-                  locked in preview.
-                </p>
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {/* Activity Score & Prepaid Status */}
-              <div className="rounded-2xl bg-[#141519] border border-white/[0.07] p-4 sm:p-5 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-300">
-                    Live Line Activity & Billing Telemetry
-                  </span>
-                  <span className="font-mono text-xs text-[#9cb6e0]">
-                    {result.isPrepaid === true
-                      ? "Prepaid / Disposable Billing"
-                      : result.isPrepaid === false
-                      ? "Standard Postpaid Line"
-                      : "Billing Type Unspecified"}
-                  </span>
-                </div>
-
-                {activityScore !== null && (
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-zinc-400">{result.activityStatus}</span>
-                      <span className="font-mono font-bold text-white">{activityScore} / 100</span>
-                    </div>
-                    <div className="h-2 w-full rounded-full bg-white/[0.07] overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-[#5c7cb0]"
-                        style={{ width: `${Math.min(100, Math.max(0, activityScore))}%` }}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {result.riskSummary && (
-                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                    {result.riskSummary}
-                  </p>
-                )}
-              </div>
-
-              {/* Red Flags & Safety Guidance */}
-              {(redFlags.length > 0 || safetyGuidance.length > 0) && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  {redFlags.length > 0 && (
-                    <div className="rounded-2xl bg-[#141519] border border-white/[0.07] p-4 space-y-2">
-                      <div className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#dfc087]">
-                        <ShieldAlert className="w-3.5 h-3.5" />
-                        <span>Forensic Signals</span>
-                      </div>
-                      <ul className="space-y-1.5 text-zinc-300 list-disc pl-4">
-                        {redFlags.map((flag: string) => (
-                          <li key={flag}>{flag}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {safetyGuidance.length > 0 && (
-                    <div className="rounded-2xl bg-[#141519] border border-white/[0.07] p-4 space-y-2">
-                      <div className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#9cb6e0]">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Safety Guidance</span>
-                      </div>
-                      <ul className="space-y-1.5 text-zinc-300 list-disc pl-4">
-                        {safetyGuidance.map((tip: string) => (
-                          <li key={tip}>{tip}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Unlock Action Bar (when locked) */}
-          {!unlocked && (
-            <div className="rounded-2xl bg-[#141519] border border-[#8aa5d6]/30 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <p className="text-sm font-bold text-white">
-                  Unlock Full Social Media Profiles, Identity & Telecom Forensics
-                </p>
-                <p className="text-xs text-zinc-400">
-                  One-time pass starting at $7.95 (4 full reports) · Zero monthly subscriptions.
-                </p>
-              </div>
-
-              {credits > 0 && accessToken ? (
-                <button
-                  type="button"
-                  disabled={unlocking}
-                  onClick={() => runSearch(result.e164, true)}
-                  className="px-5 py-3 rounded-xl bg-[#4f7de8] hover:bg-[#5e8af0] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shrink-0"
-                >
-                  <Sparkles className="w-4 h-4" />
-                  <span>{unlocking ? "Unlocking..." : `Use 1 Credit (${credits} Left)`}</span>
-                </button>
-              ) : (
-                <Link
-                  href="/pricing"
-                  className="px-5 py-3 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shrink-0"
-                >
-                  <Lock className="w-4 h-4" />
-                  <span>Unlock Full Dossier</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              )}
-            </div>
-          )}
-
-          <div className="pt-2 border-t border-white/[0.06] flex items-center gap-2 text-[11px] text-zinc-500">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#8aa5d6] shrink-0" />
-            <span>
-              100% passive lookup — the phone owner is never notified. Informational use only (non-FCRA).
-            </span>
-          </div>
-        </div>
-      )}
+      {/* Identical Shared Intelligence Dossier */}
+      <IntelligenceDossier
+        result={result}
+        unlocked={unlocked}
+        wallet={wallet}
+        paymentStatusMessage={paymentStatusMessage}
+        selectedPlan={selectedPlan}
+        setSelectedPlan={setSelectedPlan}
+        checkoutOpening={checkoutOpening}
+        verifyingPayment={verifyingPayment}
+        hasCreditForCurrentNumber={hasCreditForCurrentNumber}
+        onUseCreditUnlock={handleUseCreditUnlock}
+        onOpenPaddleCheckout={openPaddleCheckout}
+      />
     </div>
   );
 }

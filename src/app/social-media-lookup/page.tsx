@@ -89,14 +89,15 @@ export default function SocialMediaLookupPage() {
     <div className="min-h-screen w-full flex flex-col bg-numora-grid text-slate-100">
       <SiteHeader />
 
-      <main className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14 animate-fade-up">
+      <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14 animate-fade-up">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
         {/* Hero Section */}
-        <section className="text-center max-w-3xl mx-auto space-y-5">
+        <section className="text-center space-y-6">
+          <div className="max-w-3xl mx-auto space-y-5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#4d6fa9]/15 border border-[#8aa5d6]/30 text-[#9cb6e0] text-xs font-semibold">
             <UserSearch className="w-3.5 h-3.5" />
             <span>Reverse Phone to Social Profile Discovery</span>
@@ -134,9 +135,8 @@ export default function SocialMediaLookupPage() {
             ))}
           </div>
 
-          <div className="pt-3">
-            <SocialLookupClient />
           </div>
+          <SocialLookupClient />
         </section>
 
         {/* How It Works */}
