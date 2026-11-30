@@ -258,41 +258,6 @@ export default function SocialLookupClient() {
         </div>
       </form>
 
-      {/* 1-Click Sample Numbers */}
-      <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-zinc-400">
-        <span>Try 1-click free scan:</span>
-        <button
-          type="button"
-          onClick={() => {
-            const us = COUNTRY_CODES.find((c) => c.iso === "US") || COUNTRY_CODES[1];
-            setSelectedCountry(us);
-            setPhoneInput("212 555 0199");
-            runSearch("+1 212 555 0199");
-          }}
-          className="liquid-glass-pill inline-flex items-center gap-2 px-3 py-1 rounded-full text-zinc-200 hover:text-white transition cursor-pointer"
-        >
-          <CountryFlag iso="US" name="United States" />
-          <span>
-            US Line: <span className="text-[#8aa5d6] font-mono">+1 212 555 0199</span>
-          </span>
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            const gb = COUNTRY_CODES.find((c) => c.iso === "GB") || COUNTRY_CODES[2];
-            setSelectedCountry(gb);
-            setPhoneInput("7911 123456");
-            runSearch("+44 7911 123456");
-          }}
-          className="liquid-glass-pill inline-flex items-center gap-2 px-3 py-1 rounded-full text-zinc-200 hover:text-white transition cursor-pointer"
-        >
-          <CountryFlag iso="GB" name="United Kingdom" />
-          <span>
-            UK Mobile: <span className="text-[#8aa5d6] font-mono">+44 7911 123456</span>
-          </span>
-        </button>
-      </div>
-
       {/* Live Telemetry Progress Bar */}
       {loading &&
         (() => {
@@ -338,12 +303,12 @@ export default function SocialLookupClient() {
       {/* Full Social & Telecom Dossier Card */}
       {result && (
         <div className="max-w-3xl mx-auto rounded-3xl bg-[#1b1d23] border border-white/[0.1] p-5 sm:p-7 space-y-5 text-left shadow-2xl animate-fade-up">
-          {/* Header + Free Carrier Telemetry */}
+          {/* Header + Carrier Telemetry (Locked Until Unlocked) */}
           <div className="space-y-4 border-b border-white/[0.08] pb-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#8aa5d6]">
-                  Full Social & Telecom Dossier · {result.country}
+                  Full Social & Telecom Dossier · Verified E.164
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold font-mono text-white mt-0.5">
                   {result.e164}
@@ -351,40 +316,42 @@ export default function SocialLookupClient() {
               </div>
               <span
                 className={`px-3 py-1 rounded-full border text-xs font-semibold ${
-                  result.spamRisk === "High"
+                  !unlocked
+                    ? "bg-white/[0.04] border-white/[0.1] text-zinc-400"
+                    : result.spamRisk === "High"
                     ? "bg-red-500/15 border-red-500/40 text-red-300"
                     : result.spamRisk === "Medium"
                     ? "bg-[#cfa058]/15 border-[#cfa058]/35 text-[#dfc087]"
                     : "bg-[#4d6fa9]/15 border-[#8aa5d6]/35 text-[#b7cceb]"
                 }`}
               >
-                Fraud Risk: {result.spamRisk || "Evaluated"}
+                {unlocked ? `Fraud Risk: ${result.spamRisk || "Evaluated"}` : "Fraud Risk: Locked"}
               </span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
               <div className="p-3 rounded-xl bg-[#141519] border border-white/[0.06]">
                 <span className="text-zinc-500 block text-[11px]">Carrier</span>
-                <span className="font-semibold text-white mt-0.5 block truncate">
-                  {result.carrier}
+                <span className={unlocked ? "font-semibold text-white mt-0.5 block truncate" : "font-mono text-zinc-400 mt-0.5 block select-none blur-[3px]"}>
+                  {unlocked ? result.carrier : "••••••••••••"}
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-[#141519] border border-white/[0.06]">
                 <span className="text-zinc-500 block text-[11px]">Line Type</span>
-                <span className="font-semibold text-white mt-0.5 block truncate">
-                  {result.lineType}
+                <span className={unlocked ? "font-semibold text-white mt-0.5 block truncate" : "font-mono text-zinc-400 mt-0.5 block select-none blur-[3px]"}>
+                  {unlocked ? result.lineType : "••••••••••"}
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-[#141519] border border-white/[0.06]">
                 <span className="text-zinc-500 block text-[11px]">Region</span>
-                <span className="font-semibold text-white mt-0.5 block truncate">
-                  {result.location}
+                <span className={unlocked ? "font-semibold text-white mt-0.5 block truncate" : "font-mono text-zinc-400 mt-0.5 block select-none blur-[3px]"}>
+                  {unlocked ? result.location : "••••••••••"}
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-[#141519] border border-white/[0.06]">
                 <span className="text-zinc-500 block text-[11px]">Country</span>
-                <span className="font-semibold text-white mt-0.5 block truncate">
-                  {result.country}
+                <span className={unlocked ? "font-semibold text-white mt-0.5 block truncate" : "font-mono text-zinc-400 mt-0.5 block select-none blur-[3px]"}>
+                  {unlocked ? result.country : "••••••"}
                 </span>
               </div>
             </div>

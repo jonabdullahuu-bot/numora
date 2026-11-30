@@ -85,7 +85,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Why Scammers Love Virtual VoIP Numbers",
         body: [
-          "Anyone with an internet connection can generate a free virtual phone number in under two minutes using apps like Google Voice, TextNow, Pinger, or wholesale gateways like Twilio and Bandwidth. Because these apps let users pick any US or international area code, an overseas fraudster can text you from a number that looks like it belongs to your own city.",
+          "Anyone with an internet connection can generate a virtual phone number in under two minutes using apps like Google Voice, TextNow, Pinger, or wholesale gateways like Twilio and Bandwidth. Because these apps let users pick any US or international area code, an overseas fraudster can text you from a number that looks like it belongs to your own city.",
           "Unlike a traditional postpaid mobile line tied to a physical SIM card and carrier identity check, non-fixed VoIP numbers can be discarded the moment a scam is reported.",
         ],
       },
@@ -222,7 +222,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Your 60-Second Pre-Date Verification Checklist",
         body: [
-          "1. Check Carrier & Line Type: Confirm the number belongs to a legitimate wireless carrier rather than a free burner app.",
+          "1. Check Carrier & Line Type: Confirm the number belongs to a legitimate wireless carrier rather than a virtual burner app.",
           "2. Match Country & Area Code Details: Verify that the international dialing prefix and region align with where your match claims to live and work.",
           "3. Never Send Money or Investment Deposits: No matter how convincing the emergency or crypto tip sounds, never transfer funds to someone you have not verified in person.",
         ],
@@ -345,7 +345,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "how-to-check-what-carrier-a-phone-number-uses",
     title: "How to Check What Carrier a Phone Number Uses (Mobile vs. VoIP Guide)",
     description:
-      "Need to find out if a number is on Verizon, AT&T, T-Mobile, or a free VoIP app? Learn how carrier lookups detect ported numbers and virtual burner lines.",
+      "Need to find out if a number is on Verizon, AT&T, T-Mobile, or a virtual VoIP app? Learn how carrier lookups detect ported numbers and virtual burner lines.",
     category: "Carrier Intelligence",
     readTime: "5 min read",
     publishedAt: "2026-11-25",

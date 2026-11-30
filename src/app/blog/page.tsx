@@ -73,7 +73,7 @@ export default function BlogIndexPage() {
             href="/"
             className="inline-block rounded-xl bg-[#4d6fa9] px-6 py-3.5 text-sm sm:text-base font-bold text-slate-950 hover:bg-blue-400 transition-all duration-200 hover:scale-[1.02] numora-btn"
           >
-            Start Free Phone Lookup →
+            Start Phone Lookup →
           </Link>
         </section>
       </main>

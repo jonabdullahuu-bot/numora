@@ -77,7 +77,7 @@ const DETECTION_CARDS: DetectionCard[] = [
     badge: 'No Subscription Traps',
     badgeStyle: 'text-[#8aa5d6] bg-[#4d6fa9]/10 border-[#8aa5d6]/30',
     sampleTag: 'One-Time Credit Passes',
-    title: 'Pay Once, Reopen Unlocked Numbers Free',
+    title: 'Pay Once, Reopen Unlocked Reports Anytime',
     detail:
       'No fake 5-minute progress bars or sneaky $29/month renewals. Your private NMR- token saves unlocked dossiers.',
     statusDot: 'bg-[#5a86cc]',

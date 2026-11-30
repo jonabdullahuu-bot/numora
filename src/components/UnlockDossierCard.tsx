@@ -213,7 +213,7 @@ export default function UnlockDossierCard({
         </div>
       </div>
 
-      {/* Free Carrier & Network Telemetry Grid */}
+      {/* Carrier & Network Telemetry Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-6 border-b border-white/[0.09]">
         <div className="rounded-xl border border-white/[0.09] bg-[#141519]/50 p-4">
           <p className="text-xs uppercase tracking-wider text-zinc-400">Carrier Network</p>

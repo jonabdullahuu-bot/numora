@@ -270,9 +270,9 @@ export default function AppleFeatureShowcase() {
                 Catch pig-butchering & wrong-number burners before replying
               </h3>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                Most wrong-number and off-app dating scams run through free virtual texting gateways
+                Most wrong-number and off-app dating scams run through virtual texting gateways
                 such as TextNow, Google Voice, and Bandwidth.com CLEC blocks. NumoraLookup flags
-                Non-Fixed VoIP lines on the free upfront check.
+                Non-Fixed VoIP lines in every dossier report.
               </p>
             </div>
           </div>
@@ -334,7 +334,7 @@ export default function AppleFeatureShowcase() {
                 One-time passes. Zero monthly subscriptions.
               </h3>
               <p className="text-sm text-zinc-400 mt-2 leading-relaxed">
-                Free carrier telemetry upfront. Unlock publicly indexed social media profiles, associated names, linked emails, and deep forensics with one-time passes, never $39/mo recurring billing.
+                Unlock publicly indexed social media profiles, associated names, linked emails, and deep forensics with one-time passes, never $39/mo recurring billing.
               </p>
               <a
                 href="/pricing"

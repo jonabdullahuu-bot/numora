@@ -11,7 +11,7 @@ const HOME_FAQS = [
   },
   {
     q: "How does NumoraLookup check an unknown phone number?",
-    a: "Every lookup starts with free live telecom routing and carrier intelligence to identify the country prefix, network operator, and line type (mobile, landline, or virtual VoIP). Unlocking the full dossier adds social media profile discovery, identity clues, prepaid status, and a 0-100 live activity score.",
+    a: "Every unlocked dossier queries live telecom routing, carrier intelligence, and global public identity graphs to identify the country prefix, network operator, line type (mobile, landline, or virtual VoIP), social media profile discovery, identity clues, prepaid status, and a 0-100 live activity score.",
   },
   {
     q: "Is my reverse phone lookup 100% anonymous?",

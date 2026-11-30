@@ -335,49 +335,47 @@ export default function PricingPage() {
           </div>
         </div>
 
-        {/* Free Preview vs. Unlocked Forensic Dossier Comparison */}
+        {/* One-Time Pass Dossier Breakdown */}
         <section className="max-w-4xl mx-auto pt-4 space-y-5">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8aa5d6]">
               Report Tier Breakdown
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              Free Carrier Check vs. Full Forensic Pass
+              What Every One-Time Pass Unlocks
             </h2>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              Every lookup starts with free live carrier and line-type telemetry. Spend 1 pass
-              credit only when you need the complete 4-module forensic dossier.
+              Every pass credit unlocks the complete social media, identity, and telecom forensic dossier for a phone number—with zero recurring monthly fees.
             </p>
           </div>
 
           <div className="rounded-3xl bg-[#1b1d23] border border-white/[0.09] apple-card overflow-hidden">
             <div className="grid grid-cols-12 px-5 py-3.5 border-b border-white/[0.08] bg-[#141519] text-[11px] font-mono uppercase tracking-wider text-zinc-400">
               <div className="col-span-6 sm:col-span-6">Telecom Intelligence Field</div>
-              <div className="col-span-3 sm:col-span-3 text-center">Free Scan</div>
-              <div className="col-span-3 sm:col-span-3 text-center text-[#9cb6e0]">Pass Unlock</div>
+              <div className="col-span-3 sm:col-span-3 text-center">Standard Pass</div>
+              <div className="col-span-3 sm:col-span-3 text-center text-[#9cb6e0]">Premium Pass</div>
             </div>
             <div className="divide-y divide-white/[0.06] text-xs sm:text-sm">
               {[
-                ["Mobile, Landline & Basic Line Type", "Included", "Included"],
-                ["Primary Carrier / Network Operator", "Included", "Included"],
-                ["Country, Region & Headline Risk Tier", "Included", "Included"],
-                ["Public Social Media Profiles (LinkedIn, Facebook, X, GitHub)", "Redacted", "Unlocked"],
-                ["Associated Name, Job Role, Company & Linked Emails", "Redacted", "Unlocked"],
-                ["Non-Fixed VoIP & Burner App Verdict (TextNow / Google Voice)", "Redacted", "Unlocked"],
-                ["Live Line Activity & Reachability Score (0–100)", "Redacted", "Unlocked"],
-                ["Prepaid vs. Postpaid Contract Billing Status", "Redacted", "Unlocked"],
-                ["E.164, International & National Dialing Audit", "Redacted", "Unlocked"],
-                ["Actionable Scam & Verification Guidance", "Redacted", "Unlocked"],
-                ["Re-opening Previously Unlocked Reports", "—", "0 Extra Credits"],
-              ].map(([field, freeVal, paidVal]) => (
+                ["Public Social Media Profiles (LinkedIn, Facebook, X, GitHub)", "Unlocked", "Unlocked"],
+                ["Associated Name, Job Role, Company & Linked Emails", "Unlocked", "Unlocked"],
+                ["Primary Carrier, Line Type & Region Telemetry", "Unlocked", "Unlocked"],
+                ["Non-Fixed VoIP & Burner App Verdict (TextNow / Google Voice)", "Unlocked", "Unlocked"],
+                ["Live Line Activity & Reachability Score (0–100)", "Unlocked", "Unlocked"],
+                ["Prepaid vs. Postpaid Contract Billing Status", "Unlocked", "Unlocked"],
+                ["E.164, International & National Dialing Audit", "Unlocked", "Unlocked"],
+                ["Actionable Scam & Verification Guidance", "Unlocked", "Unlocked"],
+                ["Total Dossier Credits Included", "4 Lookups", "12 Lookups"],
+                ["Re-opening Previously Unlocked Reports", "0 Extra Credits", "0 Extra Credits"],
+              ].map(([field, stdVal, proVal]) => (
                 <div
                   key={field}
                   className="grid grid-cols-12 items-center px-5 py-3.5 gap-2 hover:bg-white/[0.02] transition"
                 >
                   <div className="col-span-6 sm:col-span-6 text-zinc-200 font-medium">{field}</div>
-                  <div className="col-span-3 sm:col-span-3 text-center text-zinc-400">{freeVal}</div>
+                  <div className="col-span-3 sm:col-span-3 text-center text-zinc-200">{stdVal}</div>
                   <div className="col-span-3 sm:col-span-3 text-center font-semibold text-[#9cb6e0]">
-                    {paidVal}
+                    {proVal}
                   </div>
                 </div>
               ))}
@@ -455,7 +453,7 @@ export default function PricingPage() {
               <h3 className="text-sm font-bold text-white">Does re-checking the same number cost another credit?</h3>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
                 No. Each new phone number dossier costs 1 credit. Any number you have already
-                unlocked on your pass stays accessible for free whenever you search it again or
+                unlocked on your pass stays accessible at no extra credit cost whenever you search it again or
                 reopen it from your Dashboard.
               </p>
             </div>
@@ -570,7 +568,7 @@ export default function PricingPage() {
                       "name": "Does re-checking the same number cost another credit?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "No. Each new phone number dossier costs 1 credit, and any previously unlocked number stays accessible for free."
+                        "text": "No. Each new phone number dossier costs 1 credit, and any previously unlocked number stays accessible at no extra credit cost."
                       }
                     },
                     {

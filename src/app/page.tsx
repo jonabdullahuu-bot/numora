@@ -350,7 +350,7 @@ const WORKFLOW_STEPS = [
     badge: 'Structured Dossier',
     title: 'Review the Identity & Risk Dossier',
     description:
-      'See free carrier telemetry upfront and unlock matched social media profiles, associated names, linked emails, and deep forensics on demand.',
+      'Unlock matched social media profiles, associated names, linked emails, carrier telemetry, and deep forensics on demand.',
     bullets: [
       { label: 'Core Telemetry', value: 'Carrier, Origin & Risk Level' },
       { label: 'Full Dossier', value: 'Social Profiles, Name & Emails' },
@@ -1139,7 +1139,7 @@ export default function NumoraHome() {
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-zinc-400">
-            <span className="font-medium text-zinc-300">Try 1-click free scan:</span>
+            <span className="font-medium text-zinc-300">Sample numbers:</span>
             {SAMPLE_NUMBERS.map((sample) => (
               <button
                 key={`${sample.iso}-${sample.localNumber}`}
@@ -1282,20 +1282,24 @@ export default function NumoraHome() {
               </div>
             )}
 
-            {/* Upfront Free Carrier Telemetry Row */}
+            {/* Carrier & Risk Telemetry Row (Unlocked with Pass) */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4 p-5 sm:p-7 lg:px-8 border-b border-white/[0.07]">
               <div className="bg-[#141519] p-4 sm:p-5 rounded-2xl border border-white/[0.07] flex flex-col justify-between gap-2">
                 <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-zinc-500">
                   Carrier / Network
                 </p>
-                <p className="font-semibold text-white text-base leading-snug">{result.carrier}</p>
+                <p className={unlocked ? 'font-semibold text-white text-base leading-snug' : 'font-mono text-zinc-400 text-sm select-none blur-[3px]'}>
+                  {unlocked ? result.carrier : '••••••••••••••'}
+                </p>
               </div>
 
               <div className="bg-[#141519] p-4 sm:p-5 rounded-2xl border border-white/[0.07] flex flex-col justify-between gap-2">
                 <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-zinc-500">
                   Region / Country
                 </p>
-                <p className="font-semibold text-white text-base leading-snug">{result.location}</p>
+                <p className={unlocked ? 'font-semibold text-white text-base leading-snug' : 'font-mono text-zinc-400 text-sm select-none blur-[3px]'}>
+                  {unlocked ? result.location : '••••••••••••'}
+                </p>
               </div>
 
               <div className="bg-[#141519] p-4 sm:p-5 rounded-2xl border border-white/[0.07] flex flex-col justify-between gap-2.5">
@@ -1303,14 +1307,14 @@ export default function NumoraHome() {
                   <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-zinc-500">
                     Spam & Fraud Risk
                   </p>
-                  <span className={['text-xs font-semibold', riskTextTone].join(' ')}>
-                    {result.spamRisk} Risk
+                  <span className={unlocked ? ['text-xs font-semibold', riskTextTone].join(' ') : 'text-xs font-mono text-zinc-500'}>
+                    {unlocked ? `${result.spamRisk} Risk` : 'Locked'}
                   </span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-white/[0.07] overflow-hidden">
                   <div
-                    className={['h-full rounded-full transition-all duration-700', riskBarTone].join(' ')}
-                    style={{ width: riskBarWidth }}
+                    className={['h-full rounded-full transition-all duration-700', unlocked ? riskBarTone : 'bg-zinc-700'].join(' ')}
+                    style={{ width: unlocked ? riskBarWidth : '28%' }}
                   />
                 </div>
               </div>

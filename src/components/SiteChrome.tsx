@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const SOCIAL_LINKS = [
@@ -75,6 +76,8 @@ const SOCIAL_LINKS = [
 ];
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const showSocialLookupInHeader = pathname === "/";
   const [credits, setCredits] = useState<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
@@ -185,9 +188,11 @@ export function SiteHeader() {
 
           {/* Desktop & Tablet: Pricing, Blog, Dashboard, then Credits */}
           <nav className="hidden sm:flex items-center gap-2.5 shrink-0">
-            <Link href="/social-media-lookup" className={navLinkClass}>
-              Social Lookup
-            </Link>
+            {showSocialLookupInHeader && (
+              <Link href="/social-media-lookup" className={navLinkClass}>
+                Social Lookup
+              </Link>
+            )}
             <a href="/pricing" className={navLinkClass}>
               Pricing
             </a>
@@ -226,13 +231,15 @@ export function SiteHeader() {
         {/* Phone Dropdown Menu */}
         {mobileMenuOpen && (
           <div className="sm:hidden border-t border-white/[0.08] bg-[#1b1d23]/95 backdrop-blur-md rounded-b-2xl px-4 py-3 space-y-1.5">
-            <Link
-              href="/social-media-lookup"
-              onClick={() => setMobileMenuOpen(false)}
-              className={mobileNavLinkClass}
-            >
-              Social Media Lookup
-            </Link>
+            {showSocialLookupInHeader && (
+              <Link
+                href="/social-media-lookup"
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileNavLinkClass}
+              >
+                Social Media Lookup
+              </Link>
+            )}
             <a
               href="/pricing"
               onClick={() => setMobileMenuOpen(false)}
