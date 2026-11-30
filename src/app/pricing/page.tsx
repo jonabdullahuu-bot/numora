@@ -337,28 +337,115 @@ export default function PricingPage() {
           </div>
         </div>
 
-        {/* Quick Pre-Purchase Questions */}
-        <section className="max-w-4xl mx-auto pt-2 space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {/* Free Preview vs. Unlocked Forensic Dossier Comparison */}
+        <section className="max-w-4xl mx-auto pt-4 space-y-5">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8aa5d6]">
+              Report Tier Breakdown
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Free Carrier Check vs. Full Forensic Pass
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Every lookup starts with free live carrier and line-type telemetry. Spend 1 pass
+              credit only when you need the complete 4-module forensic dossier.
+            </p>
+          </div>
+
+          <div className="rounded-3xl bg-[#1b1d23] border border-white/[0.09] apple-card overflow-hidden">
+            <div className="grid grid-cols-12 px-5 py-3.5 border-b border-white/[0.08] bg-[#141519] text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+              <div className="col-span-6 sm:col-span-6">Telecom Intelligence Field</div>
+              <div className="col-span-3 sm:col-span-3 text-center">Free Scan</div>
+              <div className="col-span-3 sm:col-span-3 text-center text-[#9cb6e0]">Pass Unlock</div>
+            </div>
+            <div className="divide-y divide-white/[0.06] text-xs sm:text-sm">
+              {[
+                ["Mobile, Landline & Basic Line Type", "Included", "Included"],
+                ["Primary Carrier / Network Operator", "Included", "Included"],
+                ["Country, Region & Headline Risk Tier", "Included", "Included"],
+                ["Non-Fixed VoIP & Burner App Verdict (TextNow / Google Voice)", "Redacted", "Unlocked"],
+                ["Live Line Activity & Reachability Score (0–100)", "Redacted", "Unlocked"],
+                ["Prepaid vs. Postpaid Contract Billing Status", "Redacted", "Unlocked"],
+                ["E.164, International & National Dialing Audit", "Redacted", "Unlocked"],
+                ["Actionable Scam & Verification Guidance", "Redacted", "Unlocked"],
+                ["Re-opening Previously Unlocked Reports", "—", "0 Extra Credits"],
+              ].map(([field, freeVal, paidVal]) => (
+                <div
+                  key={field}
+                  className="grid grid-cols-12 items-center px-5 py-3.5 gap-2 hover:bg-white/[0.02] transition"
+                >
+                  <div className="col-span-6 sm:col-span-6 text-zinc-200 font-medium">{field}</div>
+                  <div className="col-span-3 sm:col-span-3 text-center text-zinc-400">{freeVal}</div>
+                  <div className="col-span-3 sm:col-span-3 text-center font-semibold text-[#9cb6e0]">
+                    {paidVal}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Expanded Pre-Purchase & Billing FAQ */}
+        <section className="max-w-4xl mx-auto pt-2 space-y-6">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8aa5d6]">
+              Billing & Credit Rules
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Frequently Asked Questions About Passes
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="rounded-2xl bg-[#1b1d23] border border-white/[0.08] apple-card p-5 space-y-2">
-              <h2 className="text-sm font-bold text-white">Do I need an account?</h2>
+              <h3 className="text-sm font-bold text-white">Do I need to create an account?</h3>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                No. Credits activate right away in your browser, and we email a backup pass key so
-                you can switch devices anytime.
+                No signup or password is required. Credits activate immediately in your browser upon
+                checkout, and Paddle emails a backup NMR access key so you can restore your balance
+                on any phone or computer via the Dashboard.
               </p>
             </div>
+
             <div className="rounded-2xl bg-[#1b1d23] border border-white/[0.08] apple-card p-5 space-y-2">
-              <h2 className="text-sm font-bold text-white">Does re-checking cost a credit?</h2>
+              <h3 className="text-sm font-bold text-white">Does re-checking the same number cost another credit?</h3>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                No. Each new number unlock uses 1 credit, and reopening an already-unlocked
-                report uses 0 extra credits.
+                No. Each new phone number dossier costs 1 credit. Any number you have already
+                unlocked on your pass stays accessible for free whenever you search it again or
+                reopen it from your Dashboard.
               </p>
             </div>
+
             <div className="rounded-2xl bg-[#1b1d23] border border-white/[0.08] apple-card p-5 space-y-2">
-              <h2 className="text-sm font-bold text-white">Is there any subscription?</h2>
+              <h3 className="text-sm font-bold text-white">Is there any monthly subscription or auto-renewal?</h3>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                Never. Both passes are one-time purchases with zero recurring billing or hidden
-                renewals.
+                Never. Both the Standard Pass ($7.95 for 4 credits) and Premium Pass ($15.95 for 12
+                credits) are single one-time purchases. Your card is never stored for recurring
+                charges.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-[#1b1d23] border border-white/[0.08] apple-card p-5 space-y-2">
+              <h3 className="text-sm font-bold text-white">Which countries and carriers are supported?</h3>
+              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                NumoraLookup supports international E.164 phone numbers across 200+ countries,
+                including US, UK, Canadian, European, and Australian mobile carriers, landlines, and
+                non-fixed VoIP apps.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-[#1b1d23] border border-white/[0.08] apple-card p-5 space-y-2">
+              <h3 className="text-sm font-bold text-white">Will the owner know I unlocked their number?</h3>
+              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                No. Every lookup runs via passive carrier and numbering-plan telemetry queries. No
+                call, SMS, ping, or notification is ever sent to the target phone number.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-[#1b1d23] border border-white/[0.08] apple-card p-5 space-y-2">
+              <h3 className="text-sm font-bold text-white">What payment methods and invoices are supported?</h3>
+              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                Checkout is handled by Paddle.com (our Merchant of Record) and supports major
+                credit/debit cards, Apple Pay, Google Pay, and PayPal with instant tax/VAT receipts.
               </p>
             </div>
           </div>
@@ -391,6 +478,70 @@ export default function PricingPage() {
             </p>
           </div>
         </div>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Product",
+                  "name": "NumoraLookup One-Time Lookup Passes",
+                  "description": "One-time reverse phone lookup and VoIP burner forensic credit passes with no subscription.",
+                  "brand": { "@type": "Brand", "name": "NumoraLookup" },
+                  "offers": [
+                    {
+                      "@type": "Offer",
+                      "name": "Standard Pass (4 Credits)",
+                      "price": "7.95",
+                      "priceCurrency": "USD",
+                      "availability": "https://schema.org/InStock",
+                      "url": "https://numoralookup.com/pricing"
+                    },
+                    {
+                      "@type": "Offer",
+                      "name": "Premium Pass (12 Credits)",
+                      "price": "15.95",
+                      "priceCurrency": "USD",
+                      "availability": "https://schema.org/InStock",
+                      "url": "https://numoralookup.com/pricing"
+                    }
+                  ]
+                },
+                {
+                  "@type": "FAQPage",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "Do I need to create an account?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No signup or password is required. Credits activate immediately in your browser upon checkout, and Paddle emails a backup NMR access key so you can restore your balance on any device."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Does re-checking the same number cost another credit?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No. Each new phone number dossier costs 1 credit, and any previously unlocked number stays accessible for free."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Is there any monthly subscription or auto-renewal?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Never. Both the Standard Pass ($7.95 for 4 credits) and Premium Pass ($15.95 for 12 credits) are single one-time purchases."
+                      }
+                    }
+                  ]
+                }
+              ]
+            }),
+          }}
+        />
       </main>
 
       <SiteFooter />
