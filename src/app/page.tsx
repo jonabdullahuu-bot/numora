@@ -4,6 +4,8 @@ import HeroSignalConstellation from '@/components/HeroSignalConstellation';
 import TelemetryRadarBento from '@/components/TelemetryRadarBento';
 import AppleFeatureShowcase from '@/components/AppleFeatureShowcase';
 import IntelligenceDossier from "@/components/IntelligenceDossier";
+import SaasDemoVideoSection from "@/components/SaasDemoVideoSection";
+import { CarrierRoutingPreview, DatingSafetyPreview, PrivacyOptOutPreview } from "@/components/TrustVisualPreviews";
 
 import { createPortal } from "react-dom";
 import { SiteFooter } from "../components/SiteChrome";
@@ -1242,6 +1244,7 @@ export default function NumoraHome() {
         />
 
         <div className="relative mt-16 z-30"><DetectionMarquee /></div>
+        <SaasDemoVideoSection />
         <TelemetryRadarBento />
         <AppleFeatureShowcase />
 
@@ -1249,7 +1252,7 @@ export default function NumoraHome() {
           <div className="rounded-3xl apple-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
             <div className="lg:col-span-6 p-6 sm:p-8 space-y-2.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8aa5d6]">
-                Telecom Hardware Intelligence
+                Telecom Routing Intelligence
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
                 Live carrier switching & E.164 line forensics
@@ -1258,13 +1261,9 @@ export default function NumoraHome() {
                 Every query resolves active network routing, ported carrier ownership, and virtual VoIP cloud gateways directly in your browser.
               </p>
             </div>
-            <div className="lg:col-span-6 relative aspect-[16/9] w-full overflow-hidden bg-[#141519]">
-              <img
-                src="/images/carrier-chip.jpg"
-                alt="Precision milled anodized titanium telecom microchip on obsidian"
-                className="w-full h-full object-cover"
-              />
-              </div>
+            <div className="lg:col-span-6 relative w-full overflow-hidden border-t lg:border-t-0 lg:border-l border-white/[0.07] bg-[#111318]">
+              <CarrierRoutingPreview />
+            </div>
           </div>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
@@ -1416,13 +1415,9 @@ export default function NumoraHome() {
         <section className="relative mt-16 z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="group rounded-3xl apple-card overflow-hidden">
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141519]">
-                <img
-                  src="/images/device-verify.jpg"
-                  alt="Smoked glass smartphone verification ring on matte obsidian"
-                  className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition duration-700 ease-out"
-                />
-                </div>
+              <div className="relative w-full overflow-hidden bg-[#111318]">
+                <DatingSafetyPreview />
+              </div>
               <div className="p-6 relative z-10 border-t border-white/[0.06]">
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#8aa5d6]">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
@@ -1438,13 +1433,9 @@ export default function NumoraHome() {
             </div>
 
             <div className="group rounded-3xl apple-card overflow-hidden">
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141519]">
-                <img
-                  src="/images/optout-vault.jpg"
-                  alt="Brushed titanium and frosted glass privacy vault dial on obsidian"
-                  className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition duration-700 ease-out"
-                />
-                </div>
+              <div className="relative w-full overflow-hidden bg-[#111318]">
+                <PrivacyOptOutPreview />
+              </div>
               <div className="p-6 relative z-10 border-t border-white/[0.06]">
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#8aa5d6]">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />

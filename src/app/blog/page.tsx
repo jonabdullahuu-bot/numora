@@ -3,21 +3,69 @@ import Link from "next/link";
 import { BLOG_POSTS } from "../../data/blogPosts";
 import { SiteHeader, SiteFooter } from "../../components/SiteChrome";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://numoralookup.com";
+
 export const metadata: Metadata = {
-  title: "Phone Scam & Reverse Lookup Safety Blog | NumoraLookup",
+  title: "Reverse Phone Lookup & Scam Prevention Blog (2026) | NumoraLookup",
   description:
-    "Guides on spotting VoIP burner numbers, verifying unknown callers, avoiding dating app catfish, and understanding reverse phone lookup privacy.",
+    "2026 guides on finding social media accounts by phone number, spotting Google Voice & TextNow VoIP burners, verifying unknown callers, and reverse phone lookup privacy.",
+  keywords: [
+    "reverse phone lookup blog",
+    "voip burner phone scam guide",
+    "find social media by phone number guide",
+    "carrier lookup guides",
+    "phone scam prevention 2026",
+  ],
   alternates: {
     canonical: "/blog",
+  },
+  openGraph: {
+    title: "Reverse Phone Lookup & Scam Prevention Blog | NumoraLookup",
+    description:
+      "Actionable guides on phone-to-social discovery, VoIP burner detection, carrier forensics, and caller safety.",
+    url: `${siteUrl}/blog`,
+    siteName: "NumoraLookup",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Reverse Phone Lookup & Scam Prevention Blog | NumoraLookup",
+    description:
+      "Actionable guides on phone-to-social discovery, VoIP burner detection, carrier forensics, and caller safety.",
   },
 };
 
 export default function BlogIndexPage() {
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "NumoraLookup Phone Intelligence & Scam Prevention Blog",
+    description:
+      "Guides on finding social media accounts by phone number, detecting VoIP burner numbers, carrier forensics, and caller privacy.",
+    url: `${siteUrl}/blog`,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: BLOG_POSTS.map((post, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        url: `${siteUrl}/blog/${post.slug}`,
+        name: post.title,
+      })),
+    },
+  };
+
   return (
     <div className="min-h-screen w-full flex flex-col bg-numora-grid text-slate-100">
       <SiteHeader />
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 animate-fade-up">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+        />
+
         <header className="text-center max-w-2xl mx-auto mb-14 animate-fade-up">
           <span className="inline-block rounded-full bg-[#4d6fa9]/10 border border-[#8aa5d6]/30 px-3 py-1 text-xs font-medium text-[#8aa5d6] mb-4">
             Phone Intelligence & Scam Prevention
@@ -26,7 +74,8 @@ export default function BlogIndexPage() {
             Verify Unknown Numbers Before You Trust Them
           </h1>
           <p className="text-base sm:text-lg text-zinc-400">
-            Actionable guides on carrier forensics, VoIP burner detection, and protecting yourself from phone scams.
+            In-depth 2026 guides on social media discovery, carrier forensics, VoIP burner
+            detection, and caller privacy.
           </p>
         </header>
 
@@ -42,8 +91,8 @@ export default function BlogIndexPage() {
                     {post.category}
                   </span>
                   <span>{post.readTime}</span>
-                  <span>•</span>
-                  <time dateTime={post.publishedAt}>{post.publishedAt}</time>
+                  <span>·</span>
+                  <time dateTime={post.updatedAt}>Updated {post.updatedAt}</time>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-[#8aa5d6] transition-colors">
                   <Link href={`/blog/${post.slug}`}>{post.title}</Link>
@@ -62,19 +111,28 @@ export default function BlogIndexPage() {
           ))}
         </section>
 
-        <section className="mt-12 sm:mt-16 rounded-2xl border border-[#8aa5d6]/30 bg-[#1b1d23]   p-6 sm:p-10 text-center animate-fade-up-1 numora-card">
+        <section className="mt-12 sm:mt-16 rounded-2xl border border-[#8aa5d6]/30 bg-[#1b1d23] p-6 sm:p-10 text-center animate-fade-up-1 numora-card">
           <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
             Have a Suspicious Number Right Now?
           </h2>
           <p className="text-zinc-300 max-w-xl mx-auto mb-6 text-sm sm:text-base">
-            Run an instant, 100% anonymous carrier and line-type lookup across 200+ countries.
+            Check public social media profiles, carrier ownership, VoIP burner status, and live
+            activity telemetry across 190+ countries—without notifying the owner.
           </p>
-          <Link
-            href="/"
-            className="inline-block rounded-xl bg-[#4d6fa9] px-6 py-3.5 text-sm sm:text-base font-bold text-slate-950 hover:bg-blue-400 transition-all duration-200 hover:scale-[1.02] numora-btn"
-          >
-            Start Phone Lookup →
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/"
+              className="inline-block rounded-xl bg-[#4d6fa9] px-6 py-3.5 text-sm sm:text-base font-bold text-white hover:bg-[#5c7cb0] transition-all duration-200 hover:scale-[1.02] numora-btn"
+            >
+              Reverse Phone Lookup →
+            </Link>
+            <Link
+              href="/social-media-lookup"
+              className="inline-block rounded-xl border border-white/[0.14] bg-white/[0.04] px-6 py-3.5 text-sm sm:text-base font-semibold text-zinc-100 hover:border-[#8aa5d6]/50 hover:text-white transition-all duration-200"
+            >
+              Social Media Lookup →
+            </Link>
+          </div>
         </section>
       </main>
 

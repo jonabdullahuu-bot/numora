@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { SimVsVoipPreview, GlobalPassiveRoutingPreview } from "@/components/TrustVisualPreviews";
 import {
   ArrowUpRight,
   Smartphone,
@@ -628,7 +629,7 @@ export default function TelemetryRadarBento() {
                 Every lookup, with real routing proof
               </h3>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                See carrier name, Non-Fixed VoIP classification, region, and scam risk upfront, then unlock matched social media profiles, associated names, and full forensics with one-time passes.
+                Inspect carrier name, Non-Fixed VoIP classification, region, scam risk, matched social media profiles, and full forensics in one dossier—with one-time passes.
               </p>
             </div>
             <div className="hidden sm:flex items-center gap-1.5 shrink-0 pb-1">
@@ -651,12 +652,8 @@ export default function TelemetryRadarBento() {
       {/* Bottom 2 Hardware Showcase Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="group rounded-3xl apple-card overflow-hidden">
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141519]">
-            <img
-              src="/images/sim-vs-voip.jpg"
-              alt="Physical hardware SIM card compared against a virtual VoIP glass prism"
-              className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-700 ease-out"
-            />
+          <div className="relative w-full overflow-hidden bg-[#111318]">
+            <SimVsVoipPreview />
           </div>
           <div className="p-6 relative z-10 border-t border-white/[0.06]">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#8aa5d6]">
@@ -674,12 +671,8 @@ export default function TelemetryRadarBento() {
         </div>
 
         <div className="group rounded-3xl apple-card overflow-hidden">
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141519]">
-            <img
-              src="/images/global-routing.jpg"
-              alt="Global smoked glass telecom routing visualization"
-              className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-700 ease-out"
-            />
+          <div className="relative w-full overflow-hidden bg-[#111318]">
+            <GlobalPassiveRoutingPreview />
           </div>
           <div className="p-6 relative z-10 border-t border-white/[0.06]">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#8aa5d6]">

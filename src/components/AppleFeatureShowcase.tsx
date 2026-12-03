@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { WrongNumberInterceptorPreview, ZeroAlertAuditPreview, OneTimePassReceiptPreview } from "@/components/TrustVisualPreviews";
 import { Activity, ShieldCheck, KeyRound, AlertTriangle, ArrowUpRight } from "@/components/NumoraIcons";
 
 type WaveProfile = {
@@ -253,12 +254,8 @@ export default function AppleFeatureShowcase() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div className="lg:col-span-7 group rounded-3xl apple-card overflow-hidden flex flex-col justify-between">
           <div>
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141519]">
-              <img
-                src="/images/scam-waveform.jpg"
-                alt="Smoked glass telecom waveform highlighting a VoIP anomaly spike"
-                className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-700 ease-out"
-              />
+            <div className="relative w-full overflow-hidden bg-[#111318] border-b border-white/[0.06]">
+              <WrongNumberInterceptorPreview />
             </div>
 
             <div className="p-6 sm:p-7 space-y-3">
@@ -295,12 +292,8 @@ export default function AppleFeatureShowcase() {
 
         <div className="lg:col-span-5 flex flex-col gap-6">
           <div className="group rounded-3xl apple-card overflow-hidden flex-1 flex flex-col justify-between">
-            <div className="relative h-40 w-full overflow-hidden bg-[#141519]">
-              <img
-                src="/images/privacy-shield.jpg"
-                alt="Frosted smoked-glass privacy shield monolith"
-                className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-700 ease-out"
-              />
+            <div className="relative w-full overflow-hidden bg-[#111318] border-b border-white/[0.06]">
+              <ZeroAlertAuditPreview />
             </div>
             <div className="p-6">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#8aa5d6]">
@@ -318,12 +311,8 @@ export default function AppleFeatureShowcase() {
           </div>
 
           <div className="group rounded-3xl apple-card overflow-hidden flex-1 flex flex-col justify-between">
-            <div className="relative h-40 w-full overflow-hidden bg-[#141519]">
-              <img
-                src="/images/access-token.jpg"
-                alt="Matte black anodized aluminum and frosted glass one-time access pass"
-                className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-700 ease-out"
-              />
+            <div className="relative w-full overflow-hidden bg-[#111318] border-b border-white/[0.06]">
+              <OneTimePassReceiptPreview />
             </div>
             <div className="p-6">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#8aa5d6]">
