@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `${siteUrl}/blog/${post.slug}`;
 
   return {
-    title: `${post.metaTitle} | NumoraLookup`,
+    title: post.metaTitle,
     description: post.description,
     keywords: post.keywords,
     alternates: {

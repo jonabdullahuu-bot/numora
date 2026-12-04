@@ -11,7 +11,7 @@ import {
 } from "@/components/NumoraIcons";
 
 export const metadata: Metadata = {
-  title: "Find Social Media Accounts by Phone Number | NumoraLookup",
+  title: "Find Social Media Accounts by Phone Number",
   description:
     "Search any phone number across 190+ countries to uncover publicly indexed social media profiles (LinkedIn, Facebook, X/Twitter, GitHub), associated names, and linked emails with a one-time pass.",
   keywords: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     canonical: "/social-media-lookup",
   },
   openGraph: {
-    title: "Find Social Media Accounts by Phone Number | NumoraLookup",
+    title: "Find Social Media Accounts by Phone Number",
     description:
       "Discover publicly indexed LinkedIn, Facebook, X/Twitter, and GitHub profiles linked to a phone number. One-time passes, zero monthly subscriptions.",
     url: "https://numoralookup.com/social-media-lookup",

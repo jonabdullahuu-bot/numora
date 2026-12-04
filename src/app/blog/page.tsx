@@ -8,7 +8,7 @@ const siteUrl =
   "https://numoralookup.com";
 
 export const metadata: Metadata = {
-  title: "Reverse Phone Lookup & Scam Prevention Blog (2026) | NumoraLookup",
+  title: "Reverse Phone Lookup & Scam Prevention Blog (2026)",
   description:
     "2026 guides on finding social media accounts by phone number, spotting Google Voice & TextNow VoIP burners, verifying unknown callers, and reverse phone lookup privacy.",
   keywords: [
